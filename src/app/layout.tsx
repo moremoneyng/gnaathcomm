@@ -22,7 +22,7 @@ const displayFont = Sora({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://gnaathcommunications.com'),
-  title: 'G Naath Global Services Ltd | Everything Modern, All in One Place',
+  title: 'G Naath Global Services Ltd | Everything Modern and Original, All in One Place',
   description:
     'Shop smartphones, electronics, home and office appliances, solar systems, gadgets, cars and bikes at G Naath, with expert repairs and installations in Lagos and Abia State.',
   keywords: [

@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import Image from 'next/image';
+import Image, { type ImageLoaderProps } from 'next/image';
 import Link from 'next/link';
 import { useStore } from '@/context/StoreContext';
 import { useCategories } from '@/hooks/useCategories';
+import type { HeroSlide } from '@/lib/heroSlides';
 import {
   ArrowDown,
   Bike,
@@ -19,10 +20,11 @@ import {
 
 /** How long each product stays in the hero before cross-fading to the next. */
 const ROTATE_MS = 4500;
-// Cloudinary photos often carry wide blank borders; trimming them lets the product fill the hero.
-// This only changes the delivered copy, never the stored upload.
-const trimBorders = (src: string) =>
-  src.includes('res.cloudinary.com') ? src.replace('/image/upload/', '/image/upload/e_trim:10/') : src;
+// Cloudinary photos come straight from its CDN, sized for the screen, with wide blank borders
+// trimmed so the product fills the hero. The stored upload is never changed.
+const isCloudinary = (src: string) => src.includes('res.cloudinary.com');
+const cloudinaryLoader = ({ src, width }: ImageLoaderProps) =>
+  src.replace('/image/upload/', `/image/upload/e_trim:10/c_limit,w_${Math.min(width, 1600)}/f_auto,q_auto/`);
 
 // Each link jumps to the matching category when one exists, otherwise to a sensible fallback.
 const QUICK_LINKS = [
@@ -34,7 +36,7 @@ const QUICK_LINKS = [
   { icon: Wrench, label: 'Repairs', categoryIcon: null, href: '/repairs' },
 ];
 
-export const HeroSection: React.FC = () => {
+export const HeroSection: React.FC<{ initialSlides?: HeroSlide[] }> = ({ initialSlides = [] }) => {
   const { products, openProductModal } = useStore();
   const { categories } = useCategories();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -48,9 +50,14 @@ export const HeroSection: React.FC = () => {
     return [...featured, ...rest].slice(0, 8);
   }, [products]);
 
-  const slideCount = spotlight.length;
+  // The server's slides show until the full product list arrives in the browser.
+  const slides: HeroSlide[] = spotlight.length ? spotlight : initialSlides;
+  const slideCount = slides.length;
   const activeSlide = slideCount ? activeIndex % slideCount : 0;
   const current = spotlight[activeSlide];
+  // Only the photos on either side of the current one are fetched, so the first isn't held up.
+  const isNear = (index: number) =>
+    [0, 1, slideCount - 1].includes((index - activeSlide + slideCount) % slideCount);
 
   useEffect(() => {
     if (slideCount < 2 || isPaused) return;
@@ -66,24 +73,28 @@ export const HeroSection: React.FC = () => {
   return (
     <section className="overflow-hidden bg-white text-ink-900">
       {/* The product photo is the backdrop of the whole screen; the words sit over its lower edge. */}
-      <div className="relative mx-auto h-[calc(100svh-8rem)] min-h-[440px] max-w-7xl lg:h-[calc(100svh-5rem)] lg:min-h-[600px] lg:max-h-[860px]">
-        <div className="absolute inset-x-0 top-0 bottom-48 lg:bottom-36">
+      <div className="relative mx-auto flex flex-col h-[calc(100svh-8rem)] min-h-[440px] max-w-7xl lg:h-[calc(100svh-5rem)] lg:min-h-[600px] lg:max-h-[860px]">
+        <div className="relative min-h-0 flex-1">
           {/* Every slide stays mounted and cross-fades, so the next picture is already loaded. */}
-          {spotlight.map((product, index) => (
+          {slides.map((product, index) => (
             <div
               key={product.id}
               className={`absolute inset-x-4 inset-y-3 transition-opacity duration-700 sm:inset-x-8 lg:inset-y-6 ${
                 index === activeSlide ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              <Image
-                src={trimBorders(product.image)}
-                alt=""
-                fill
-                preload={index === 0}
-                sizes="(max-width: 1024px) 100vw, 1200px"
-                className="object-contain brightness-[1.04] mix-blend-multiply"
-              />
+              {isNear(index) && (
+                <Image
+                  loader={isCloudinary(product.image) ? cloudinaryLoader : undefined}
+                  src={product.image}
+                  alt=""
+                  fill
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
+                  sizes="(max-width: 1024px) 100vw, 800px"
+                  className="object-contain brightness-[1.04] mix-blend-multiply"
+                />
+              )}
             </div>
           ))}
           {/* Shown until the catalogue arrives, or when it has nothing in stock. */}
@@ -100,11 +111,11 @@ export const HeroSection: React.FC = () => {
           )}
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-white from-70% to-transparent px-4 pb-4 pt-10 sm:px-6 lg:px-8 lg:pb-8">
+        <div className="pointer-events-none relative px-4 pb-4 sm:px-6 lg:px-8 lg:pb-8">
           {slideCount > 1 && (
             <div className="pointer-events-auto mx-auto flex w-fit items-center gap-1 lg:mx-0">
               <div className="flex" role="tablist" aria-label="Hero slides">
-                {spotlight.map((product, index) => (
+                {slides.map((product, index) => (
                   <button
                     key={product.id}
                     type="button"
@@ -135,8 +146,8 @@ export const HeroSection: React.FC = () => {
 
           <div className="text-center lg:flex lg:items-end lg:justify-between lg:gap-8 lg:text-left">
             <div>
-              <h1 className="font-heading text-[clamp(1.5rem,7.4vw,2.1rem)] font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-5xl">
-                Everything Modern.
+              <h1 className="font-heading text-balance text-[clamp(1.5rem,7.4vw,2.1rem)] font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-5xl">
+                Everything Modern and Original.
                 <span className="block">All in One Place.</span>
               </h1>
               <p className="mt-1.5 text-[13px] font-medium text-slate-600 sm:text-base">

@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { HeroSection } from '@/components/HeroSection';
 import { CategoryBar } from '@/components/CategoryBar';
@@ -10,12 +8,18 @@ import { BrandMarquee } from '@/components/BrandMarquee';
 import { Footer } from '@/components/Footer';
 import { ProductModal } from '@/components/ProductModal';
 import { CartDrawer } from '@/components/CartDrawer';
+import { getHeroSlides } from '@/lib/heroSlides';
 
-export default function Home() {
+// Served ready-made and rebuilt at most once a minute, so visitors never wait on the database.
+export const revalidate = 60;
+
+export default async function Home() {
+  const heroSlides = await getHeroSlides();
+
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-900 selection:bg-brand-500 selection:text-white">
       <main className="grow">
-        <HeroSection />
+        <HeroSection initialSlides={heroSlides} />
 
         <BrandMarquee />
 
