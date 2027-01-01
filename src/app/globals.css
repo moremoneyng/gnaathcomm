@@ -152,14 +152,6 @@ h3 {
 
 
 /* Hero: the product sits inside the G from the logo. The ring swings into place once per slide. */
-@keyframes hero-ring {
-  from { transform: rotate(-70deg); }
-  to { transform: rotate(0deg); }
-}
-
-/* Rotate about the centre of the G's opening, not the middle of the image box. */
-.hero-ring { transform-origin: 51% 43%; animation: hero-ring 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-
 /* Faint grid behind the shop page header. */
 .hero-grid {
   background-image:
@@ -186,7 +178,6 @@ h3 {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-ring,
   .skeleton {
     animation: none;
   }

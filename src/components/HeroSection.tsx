@@ -5,26 +5,25 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useStore } from '@/context/StoreContext';
 import { useCategories } from '@/hooks/useCategories';
-import { formatCurrency } from '@/utils/whatsapp';
 import {
   ArrowDown,
-  ArrowRight,
   Bike,
   CarFront,
   House,
-  LockKeyhole,
   Pause,
   Play,
-  ShieldCheck,
-  ShoppingBag,
   Smartphone,
   Sun,
-  Truck,
   Wrench,
 } from 'lucide-react';
 
 /** How long each product stays in the hero before cross-fading to the next. */
 const ROTATE_MS = 4500;
+// Cloudinary photos often carry wide blank borders; trimming them lets the product fill the hero.
+// This only changes the delivered copy, never the stored upload.
+const trimBorders = (src: string) =>
+  src.includes('res.cloudinary.com') ? src.replace('/image/upload/', '/image/upload/e_trim:10/') : src;
+
 // Each link jumps to the matching category when one exists, otherwise to a sensible fallback.
 const QUICK_LINKS = [
   { icon: Smartphone, label: 'Phones', categoryIcon: 'Smartphone', href: '/shop' },
@@ -36,7 +35,7 @@ const QUICK_LINKS = [
 ];
 
 export const HeroSection: React.FC = () => {
-  const { storeConfig, products, openProductModal } = useStore();
+  const { products, openProductModal } = useStore();
   const { categories } = useCategories();
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -65,62 +64,45 @@ export const HeroSection: React.FC = () => {
   });
 
   return (
-    <section className="overflow-hidden bg-linear-to-b from-white to-brand-50 text-ink-900">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 pb-10 pt-4 sm:px-6 sm:pb-14 lg:min-h-[600px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10 lg:px-8 lg:py-12">
-        {/* Product stage: the outer arc of the logo's G, holding the products on show. */}
-        <div className="lg:order-2">
-          <div className="relative mx-auto aspect-[1505/1585] w-full max-w-[min(250px,34svh)] max-sm:[@media(max-height:700px)]:max-w-[26svh] sm:max-w-[420px] lg:max-w-[520px]">
-            {/* Every slide stays mounted and cross-fades, so the next picture is already loaded. */}
-            <div className="absolute left-[15.7%] top-[9.5%] aspect-square w-[70.4%] overflow-hidden rounded-full bg-white shadow-[0_30px_80px_-30px_rgba(11,31,69,0.35)]">
-              {spotlight.map((product, index) => (
-                <div
-                  key={product.id}
-                  className={`absolute inset-0 bg-white transition-opacity duration-700 ${
-                    index === activeSlide ? 'opacity-100' : 'opacity-0'
-                  }`}
-                >
-                  <Image
-                    src={product.image}
-                    alt=""
-                    fill
-                    preload={index === 0}
-                    sizes="(max-width: 640px) 180px, (max-width: 1024px) 300px, 370px"
-                    className="object-contain p-[11%] brightness-[1.04] mix-blend-multiply"
-                  />
-                </div>
-              ))}
-              {/* Shown until the catalogue arrives, or when it has nothing in stock. */}
-              {slideCount === 0 && (
-                <Image src="/brand/wordmark.png" alt="" width={600} height={86} className="absolute left-1/2 top-1/2 w-[62%] -translate-x-1/2 -translate-y-1/2" />
-              )}
+    <section className="overflow-hidden bg-white text-ink-900">
+      {/* The product photo is the backdrop of the whole screen; the words sit over its lower edge. */}
+      <div className="relative mx-auto h-[calc(100svh-8rem)] min-h-[440px] max-w-7xl lg:h-[calc(100svh-5rem)] lg:min-h-[600px] lg:max-h-[860px]">
+        <div className="absolute inset-x-0 top-0 bottom-48 lg:bottom-36">
+          {/* Every slide stays mounted and cross-fades, so the next picture is already loaded. */}
+          {spotlight.map((product, index) => (
+            <div
+              key={product.id}
+              className={`absolute inset-x-4 inset-y-3 transition-opacity duration-700 sm:inset-x-8 lg:inset-y-6 ${
+                index === activeSlide ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              <Image
+                src={trimBorders(product.image)}
+                alt=""
+                fill
+                preload={index === 0}
+                sizes="(max-width: 1024px) 100vw, 1200px"
+                className="object-contain brightness-[1.04] mix-blend-multiply"
+              />
             </div>
-            <Image key={activeSlide} src="/brand/ring.svg" alt="" fill className="hero-ring pointer-events-none" />
-          </div>
+          ))}
+          {/* Shown until the catalogue arrives, or when it has nothing in stock. */}
+          {slideCount === 0 && (
+            <Image src="/brand/wordmark.png" alt="" width={600} height={86} className="absolute left-1/2 top-1/2 w-2/3 max-w-md -translate-x-1/2 -translate-y-1/2" />
+          )}
+          {current && (
+            <button
+              type="button"
+              onClick={() => openProductModal(current)}
+              aria-label={`View ${current.name}`}
+              className="absolute inset-0 cursor-pointer"
+            />
+          )}
+        </div>
 
-          <div className={`mx-auto flex max-w-md items-center justify-center ${spotlight.length ? 'mt-2 min-h-14' : ''}`}>
-            {current && (
-              <button
-                type="button"
-                onClick={() => openProductModal(current)}
-                className="group flex max-w-full items-center gap-4 rounded-full border border-brand-100 bg-white py-2 pl-5 pr-4 text-left transition-colors hover:border-brand-400"
-                aria-label={`View ${current.name}`}
-              >
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-bold">{current.name}</span>
-                  <span className="block text-xs text-slate-600">
-                    {current.isPreorder ? 'Pre-order now' : current.isFeatured ? 'Featured' : 'Just in'}
-                  </span>
-                </span>
-                <span className="shrink-0 text-sm font-extrabold text-brand-600">
-                  {formatCurrency(current.price, storeConfig.currencySymbol)}
-                </span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-brand-600 transition-transform group-hover:translate-x-0.5" />
-              </button>
-            )}
-          </div>
-
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-white from-70% to-transparent px-4 pb-4 pt-10 sm:px-6 lg:px-8 lg:pb-8">
           {slideCount > 1 && (
-            <div className="flex items-center justify-center gap-2">
+            <div className="pointer-events-auto mx-auto flex w-fit items-center gap-1 lg:mx-0">
               <div className="flex" role="tablist" aria-label="Hero slides">
                 {spotlight.map((product, index) => (
                   <button
@@ -150,50 +132,36 @@ export const HeroSection: React.FC = () => {
               </button>
             </div>
           )}
-        </div>
 
-        <div className="text-center lg:order-1 lg:text-left">
-          <h1 className="font-heading text-[clamp(1.6rem,8vw,2.05rem)] min-[400px]:text-[2.4rem] font-extrabold leading-[1.04] tracking-[-0.045em] sm:text-6xl lg:text-[3.25rem] xl:text-[3.75rem]">
-            Everything Modern.
-            <span className="block">All in One Place.</span>
-          </h1>
+          <div className="text-center lg:flex lg:items-end lg:justify-between lg:gap-8 lg:text-left">
+            <div>
+              <h1 className="font-heading text-[clamp(1.5rem,7.4vw,2.1rem)] font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-5xl">
+                Everything Modern.
+                <span className="block">All in One Place.</span>
+              </h1>
+              <p className="mt-1.5 text-[13px] font-medium text-slate-600 sm:text-base">
+                Gadgets, solar, cars, bikes and repairs.
+              </p>
+            </div>
 
-          <p className="mx-auto mt-4 max-w-xl max-sm:[@media(max-height:700px)]:mt-2 max-sm:[@media(max-height:700px)]:text-[13px] max-sm:[@media(max-height:700px)]:leading-5 max-sm:[@media(max-height:600px)]:hidden text-[15px] leading-7 text-slate-600 sm:text-lg sm:leading-8 lg:mx-0">
-            Phones, electronics, appliances, solar systems, cars and bikes, plus expert repairs and
-            installation, from one trusted store in Lagos and Abia.
-          </p>
-
-          <div className="mt-7 max-sm:[@media(max-height:700px)]:mt-4 grid grid-cols-2 gap-2.5 sm:flex sm:justify-center sm:gap-3 lg:justify-start">
-            <Link
-              href="/shop"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-3 py-3.5 text-[13px] font-extrabold text-white transition-colors hover:bg-brand-700 sm:px-7 sm:py-4 sm:text-sm"
-            >
-              <ShoppingBag className="hidden h-4 w-4 sm:block" />
-              <span className="whitespace-nowrap min-[400px]:hidden">Shop Products</span>
-              <span className="hidden whitespace-nowrap min-[400px]:inline">Shop All Products</span>
-            </Link>
-            <Link
-              href="#catalog"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-ink-900/20 bg-white px-3 py-3.5 text-[13px] font-extrabold transition-colors hover:border-brand-600 hover:text-brand-600 sm:px-7 sm:py-4 sm:text-sm"
-            >
-              <span className="whitespace-nowrap min-[400px]:hidden">Categories</span>
-              <span className="hidden whitespace-nowrap min-[400px]:inline">Explore Categories</span>
-              <ArrowDown className="h-4 w-4" />
-            </Link>
+            <div className="pointer-events-auto mt-3 grid shrink-0 grid-cols-2 gap-2.5 sm:flex sm:justify-center sm:gap-3 lg:mt-0">
+              <Link
+                href="/shop"
+                className="inline-flex items-center justify-center rounded-full bg-brand-600 px-3 py-3 text-[13px] font-extrabold text-white transition-colors hover:bg-brand-700 sm:px-7 sm:py-4 sm:text-sm"
+              >
+                <span className="whitespace-nowrap min-[400px]:hidden">Shop Products</span>
+                <span className="hidden whitespace-nowrap min-[400px]:inline">Shop All Products</span>
+              </Link>
+              <Link
+                href="#catalog"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-ink-900/20 bg-white px-3 py-3 text-[13px] font-extrabold transition-colors hover:border-brand-600 hover:text-brand-600 sm:px-7 sm:py-4 sm:text-sm"
+              >
+                <span className="whitespace-nowrap min-[400px]:hidden">Categories</span>
+                <span className="hidden whitespace-nowrap min-[400px]:inline">Explore Categories</span>
+                <ArrowDown className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
-
-          <ul className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs sm:mt-8 font-semibold text-slate-700 sm:gap-x-6 lg:justify-start">
-            {[
-              { icon: ShieldCheck, text: storeConfig.motto || 'Original & certified' },
-              { icon: Truck, text: 'Lagos & Abia dispatch' },
-              { icon: LockKeyhole, text: 'Secure Flutterwave checkout' },
-            ].map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-2">
-                <Icon className="h-4 w-4 shrink-0 text-brand-600" />
-                {text}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
 
