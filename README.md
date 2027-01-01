@@ -1,5 +1,9 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Author
+
+Samuel Stanley, developer and software engineer.
+
 ## Getting Started
 
 This project uses pnpm. Install dependencies and run the development server:
