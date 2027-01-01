@@ -97,14 +97,14 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center px-4 py-16 relative overflow-hidden">
       {/* Dynamic Ambient Background Elements */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-md w-full relative z-10">
         {/* Logo & Header */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-4 group">
-            <div className="bg-emerald-500/20 text-emerald-400 p-3 rounded-2xl border border-emerald-500/30 group-hover:scale-105 transition-transform duration-300">
+            <div className="bg-brand-500/20 text-brand-400 p-3 rounded-2xl border border-brand-500/30 group-hover:scale-105 transition-transform duration-300">
               <Shield className="w-8 h-8" />
             </div>
           </Link>
@@ -115,7 +115,7 @@ export default function LoginPage() {
         </div>
 
         {/* Card Form */}
-        <div className="bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-3xl p-8 shadow-2xl shadow-emerald-950/20">
+        <div className="bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-3xl p-8 shadow-2xl shadow-brand-950/20">
           {error && (
             <div className="mb-6 p-4 bg-rose-500/10 border border-rose-500/30 rounded-2xl flex items-start gap-3 text-rose-400 text-sm">
               <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
@@ -136,7 +136,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full bg-slate-950/80 border border-slate-800 rounded-2xl py-3.5 pl-12 pr-4 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm transition-all"
+                  className="w-full bg-slate-950/80 border border-slate-800 rounded-2xl py-3.5 pl-12 pr-4 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm transition-all"
                 />
               </div>
             </div>
@@ -148,7 +148,7 @@ export default function LoginPage() {
                 </label>
                 <Link
                   href="/forgot-password"
-                  className="text-xs text-emerald-400 hover:text-emerald-300 transition-colors font-medium"
+                  className="text-xs text-brand-400 hover:text-brand-300 transition-colors font-medium"
                 >
                   Forgot password?
                 </Link>
@@ -161,7 +161,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-slate-950/80 border border-slate-800 rounded-2xl py-3.5 pl-12 pr-4 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm transition-all"
+                  className="w-full bg-slate-950/80 border border-slate-800 rounded-2xl py-3.5 pl-12 pr-4 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm transition-all"
                 />
               </div>
             </div>
@@ -169,7 +169,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 transition-all flex items-center justify-center gap-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+              className="w-full bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold py-4 px-6 rounded-2xl shadow-lg shadow-brand-500/20 hover:shadow-brand-500/30 transition-all flex items-center justify-center gap-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed mt-2"
             >
               {loading ? (
                 <>
@@ -187,7 +187,7 @@ export default function LoginPage() {
 
           <div className="mt-8 pt-6 border-t border-slate-800 text-center text-sm text-slate-400">
             Don&apos;t have an account?{' '}
-            <Link href="/register" className="text-emerald-400 hover:text-emerald-300 font-bold transition-colors">
+            <Link href="/register" className="text-brand-400 hover:text-brand-300 font-bold transition-colors">
               Create Account
             </Link>
           </div>
@@ -199,17 +199,17 @@ export default function LoginPage() {
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 max-w-md w-full shadow-2xl">
             <div className="text-center mb-6">
-              <div className="w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center mx-auto mb-3 border border-emerald-500/30">
+              <div className="w-12 h-12 bg-brand-500/20 text-brand-400 rounded-2xl flex items-center justify-center mx-auto mb-3 border border-brand-500/30">
                 <KeyRound className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold text-white">Enter OTP Verification Code</h3>
               <p className="text-slate-400 text-xs mt-1">
-                We sent a 6-digit code to <span className="text-emerald-400 font-mono">{unverifiedEmail}</span>
+                We sent a 6-digit code to <span className="text-brand-400 font-mono">{unverifiedEmail}</span>
               </p>
             </div>
 
             {otpSuccess ? (
-              <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex items-center gap-3 text-emerald-400 text-sm text-center">
+              <div className="p-4 bg-brand-500/10 border border-brand-500/30 rounded-2xl flex items-center gap-3 text-brand-400 text-sm text-center">
                 <CheckCircle2 className="w-5 h-5 shrink-0" />
                 <div>{otpSuccess}</div>
               </div>
@@ -223,14 +223,14 @@ export default function LoginPage() {
                     value={otpCode}
                     onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
                     placeholder="123456"
-                    className="w-full bg-slate-950 border border-slate-800 rounded-2xl py-4 text-center font-mono text-2xl tracking-[0.5em] text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-2xl py-4 text-center font-mono text-2xl tracking-[0.5em] text-white focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={otpLoading || otpCode.length !== 6}
-                  className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3.5 px-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-sm disabled:opacity-50"
+                  className="w-full bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold py-3.5 px-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-sm disabled:opacity-50"
                 >
                   {otpLoading ? (
                     <>

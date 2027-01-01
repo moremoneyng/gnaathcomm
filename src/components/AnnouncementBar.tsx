@@ -14,7 +14,7 @@ export const AnnouncementBar: React.FC = () => {
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         {/* Left Announcement */}
         <div className="flex items-center gap-2 truncate">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+          <span className="w-2 h-2 rounded-full bg-brand-500 shrink-0" />
           <span className="font-bold text-slate-900">
             {storeConfig.storeName}
           </span>
@@ -23,7 +23,7 @@ export const AnnouncementBar: React.FC = () => {
             Lagos &amp; Abia State Branches
           </span>
           <span className="hidden lg:inline text-slate-300">•</span>
-          <span className="hidden lg:inline text-emerald-600 font-semibold italic">
+          <span className="hidden lg:inline text-brand-600 font-semibold italic">
             &quot;{storeConfig.motto}&quot;
           </span>
         </div>
@@ -34,11 +34,11 @@ export const AnnouncementBar: React.FC = () => {
             href={`https://wa.me/${cleanPhone}`}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-1.5 font-medium text-slate-700 hover:text-emerald-600 transition-colors"
+            className="flex items-center gap-1.5 font-medium text-slate-700 hover:text-brand-600 transition-colors"
           >
-            <PhoneCall className="w-3.5 h-3.5 text-emerald-600" />
+            <PhoneCall className="w-3.5 h-3.5 text-brand-600" />
             <span className="hidden sm:inline">Order Line:</span>
-            <span className="font-mono text-emerald-700 font-bold">{storeConfig.whatsappDisplayNumber}</span>
+            <span className="font-mono text-brand-700 font-bold">{storeConfig.whatsappDisplayNumber}</span>
           </a>
         </div>
       </div>

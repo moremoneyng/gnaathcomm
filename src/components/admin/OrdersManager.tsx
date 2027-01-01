@@ -182,7 +182,7 @@ export function OrdersManager({ orders, isLoading, currencySymbol, onRefresh, on
             }}
             placeholder="Search order number, customer, phone or product…"
             aria-label="Search orders"
-            className="h-11 w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-4 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+            className="h-11 w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-4 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
           />
         </div>
         <div className="flex gap-2">
@@ -245,7 +245,7 @@ export function OrdersManager({ orders, isLoading, currencySymbol, onRefresh, on
                       }}
                       tabIndex={0}
                       aria-label={`Open order ${order.orderNumber}`}
-                      className="cursor-pointer transition hover:bg-slate-50 focus-visible:bg-emerald-50/60 focus-visible:outline-none"
+                      className="cursor-pointer transition hover:bg-slate-50 focus-visible:bg-brand-50/60 focus-visible:outline-none"
                     >
                       <td className="px-5 py-3.5">
                         <p className="whitespace-nowrap font-mono text-[11px] font-bold text-ink-900">{order.orderNumber}</p>
@@ -310,7 +310,7 @@ export function OrdersManager({ orders, isLoading, currencySymbol, onRefresh, on
                 Showing {Math.min(visibleCount, filtered.length)} of {filtered.length}
               </span>
               {filtered.length > visibleCount && (
-                <button type="button" onClick={() => setVisibleCount((n) => n + PAGE_SIZE)} className="font-bold text-emerald-700">
+                <button type="button" onClick={() => setVisibleCount((n) => n + PAGE_SIZE)} className="font-bold text-brand-700">
                   Show more
                 </button>
               )}
@@ -438,7 +438,7 @@ function OrderDetailDialog({
                         isCurrent
                           ? 'bg-ink-900 text-white ring-ink-900'
                           : reached
-                            ? 'bg-emerald-50 text-emerald-800 ring-emerald-200'
+                            ? 'bg-brand-50 text-brand-800 ring-brand-200'
                             : 'bg-white text-slate-500 ring-slate-200 hover:ring-slate-400'
                       }`}
                     >
@@ -455,7 +455,7 @@ function OrderDetailDialog({
                   type="button"
                   onClick={() => changeStatus(nextStatus)}
                   disabled={Boolean(isSaving)}
-                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-600 px-4 text-xs font-extrabold text-white hover:bg-emerald-500 disabled:opacity-60"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand-600 px-4 text-xs font-extrabold text-white hover:bg-brand-500 disabled:opacity-60"
                 >
                   Mark as {STATUS_META[nextStatus].label.toLowerCase()}
                 </button>
@@ -499,7 +499,7 @@ function OrderDetailDialog({
                   href={whatsappLink(order.customerPhone, `Hello ${order.customerName.split(' ')[0]}, this is G Naath about your order ${order.orderNumber}.`)}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-emerald-600 px-3 text-xs font-bold text-white hover:bg-emerald-500"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand-600 px-3 text-xs font-bold text-white hover:bg-brand-500"
                 >
                   <MessageCircle className="h-4 w-4" /> WhatsApp
                 </a>

@@ -15,13 +15,13 @@ export function CategoryBar() {
   const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
 
   const tileBase =
-    'group relative flex h-32 w-[8.5rem] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl p-3 text-left transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 sm:h-40 sm:w-auto';
+    'group relative flex h-32 w-[8.5rem] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl p-3 text-left transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 sm:h-40 sm:w-auto';
 
   return (
     <div>
       <div className="mb-4 flex items-end justify-between gap-4 sm:mb-6">
         <div>
-          <p className="text-[11px] font-black uppercase tracking-[0.18em] text-emerald-600">Shop by category</p>
+          <p className="text-[11px] font-black uppercase tracking-[0.18em] text-brand-600">Shop by category</p>
           <h2 className="mt-1 font-heading text-2xl font-black tracking-tight text-ink-900 sm:text-3xl">
             Find exactly what you need
           </h2>
@@ -31,7 +31,7 @@ export function CategoryBar() {
         </div>
         <Link
           href="/shop"
-          className="hidden shrink-0 items-center gap-1.5 text-sm font-bold text-ink-900 transition hover:text-emerald-700 sm:inline-flex"
+          className="hidden shrink-0 items-center gap-1.5 text-sm font-bold text-ink-900 transition hover:text-brand-700 sm:inline-flex"
         >
           Browse the full shop <ArrowRight className="h-4 w-4" />
         </Link>
@@ -49,12 +49,12 @@ export function CategoryBar() {
           className={`${tileBase} ${
             selectedCategory === 'all'
               ? 'bg-ink-900 text-white shadow-lg shadow-ink-900/25'
-              : 'bg-canvas text-ink-900 ring-1 ring-slate-200 hover:ring-emerald-300'
+              : 'bg-canvas text-ink-900 ring-1 ring-slate-200 hover:ring-brand-300'
           }`}
         >
           <span
             className={`flex h-9 w-9 items-center justify-center rounded-xl ${
-              selectedCategory === 'all' ? 'bg-white/10 text-brand-green' : 'bg-white text-emerald-600 shadow-sm'
+              selectedCategory === 'all' ? 'bg-white/10 text-brand-sky' : 'bg-white text-brand-600 shadow-sm'
             }`}
           >
             <LayoutGrid className="h-4.5 w-4.5" />
@@ -78,7 +78,7 @@ export function CategoryBar() {
                   onClick={() => setSelectedCategory(category.slug)}
                   aria-pressed={isSelected}
                   className={`${tileBase} bg-ink-900 text-white ${
-                    isSelected ? 'ring-2 ring-emerald-400 ring-offset-2' : 'hover:-translate-y-0.5 hover:shadow-lg'
+                    isSelected ? 'ring-2 ring-brand-400 ring-offset-2' : 'hover:-translate-y-0.5 hover:shadow-lg'
                   }`}
                 >
                   {category.image && !failedImages.has(category.image) && (

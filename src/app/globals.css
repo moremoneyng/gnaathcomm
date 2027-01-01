@@ -9,13 +9,24 @@
   --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
   --font-heading: var(--font-display), var(--font-body), system-ui, sans-serif;
 
-  /* G Naath brand: deep navy wordmark with a cyan-to-green globe. */
-  --color-ink-950: #050d1f;
-  --color-ink-900: #0a1a33;
-  --color-ink-800: #11284d;
-  --color-ink-700: #1b3a68;
-  --color-brand-cyan: #22d3ee;
-  --color-brand-green: #34d399;
+  /* G Naath brand, taken from the logo: navy wordmark, royal-to-sky G, cyan inner arc. */
+  --color-ink-950: #06122b;
+  --color-ink-900: #0b1f45;
+  --color-ink-800: #122b5c;
+  --color-ink-700: #1b3b78;
+  --color-brand-50: #eef5ff;
+  --color-brand-100: #dae9fd;
+  --color-brand-200: #bcd8fb;
+  --color-brand-300: #8cc0f8;
+  --color-brand-400: #459ff0;
+  --color-brand-500: #2478e0;
+  --color-brand-600: #1657d0;
+  --color-brand-700: #1247ac;
+  --color-brand-800: #113b89;
+  --color-brand-900: #102f68;
+  --color-brand-950: #0b1f45;
+  --color-brand-sky: #459ff0;
+  --color-brand-cyan: #00c2ff;
   --color-canvas: #f6f7f9;
 }
 
@@ -40,27 +51,6 @@ h3 {
   font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
 }
 
-@keyframes hero-eyebrow-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-eyebrow {
-  animation: hero-eyebrow-in 650ms ease-out both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-eyebrow {
-    animation: none;
-  }
-}
-
 .dashboard-light .bg-slate-950 {
   background-color: #ffffff !important;
 }
@@ -76,7 +66,7 @@ h3 {
 }
 
 .dashboard-light .bg-gradient-to-br {
-  background-image: linear-gradient(135deg, #ffffff, #f0fdf4) !important;
+  background-image: linear-gradient(135deg, #ffffff, #eef5ff) !important;
 }
 
 .dashboard-light .text-white,
@@ -161,64 +151,16 @@ h3 {
 }
 
 
-/* Brand gradient text used for hero accents. */
-.text-brand-gradient {
-  background-image: linear-gradient(100deg, #22d3ee 0%, #34d399 55%, #a3e635 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Hero: the product sits inside the G from the logo. The ring swings into place once per slide. */
+@keyframes hero-ring {
+  from { transform: rotate(-70deg); }
+  to { transform: rotate(0deg); }
 }
 
-/* Hero: slow ambient glow and a subtle globe-like grid that echoes the logo. */
-@keyframes hero-glow {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
-  50% { transform: translate3d(2%, -3%, 0) scale(1.08); opacity: 0.8; }
-}
+/* Rotate about the centre of the G's opening, not the middle of the image box. */
+.hero-ring { transform-origin: 51% 43%; animation: hero-ring 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
-@keyframes hero-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes hero-fade-up {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes hero-slide-in {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes hero-kenburns {
-  from { transform: scale(1.04); }
-  to { transform: scale(1.12) translate3d(-1%, -1%, 0); }
-}
-
-.hero-glow { animation: hero-glow 14s ease-in-out infinite; }
-/*
- * Hero product stage. Product photos have white studio backgrounds; multiplying them onto a
- * light-to-navy glow turns that white into the glow itself, so each product sits in a soft pool
- * of light that fades into the page with no visible edge. The mask hides the stage boundary.
- */
-.hero-spotlight {
-  isolation: isolate;
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, #f4f7fb 0%, #dce5ef 30%, #8ea3bf 50%, #1f3d6a 68%, #050d1f 86%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
-}
-
-/* Blend the animated wrapper (it's its own layer because of the drift transform), not the img. */
-.hero-spotlight > div {
-  mix-blend-mode: multiply;
-}
-
-/* Slow drift on the hero background photo so it feels alive without distracting. */
-.hero-kenburns { animation: hero-kenburns 24s ease-in-out infinite alternate; will-change: transform; }
-.hero-float { animation: hero-float 7s ease-in-out infinite; }
-.hero-fade-up { animation: hero-fade-up 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.hero-slide-in { animation: hero-slide-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-
+/* Faint grid behind the shop page header. */
 .hero-grid {
   background-image:
     linear-gradient(to right, rgba(148, 197, 255, 0.07) 1px, transparent 1px),
@@ -227,13 +169,6 @@ h3 {
   mask-image: radial-gradient(ellipse at 70% 40%, black 10%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse at 70% 40%, black 10%, transparent 70%);
 }
-
-@keyframes hero-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-.hero-progress { transform-origin: left; animation: hero-progress linear both; }
 
 /* Product card skeleton shimmer. */
 @keyframes shimmer {
@@ -251,12 +186,7 @@ h3 {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-glow,
-  .hero-kenburns,
-  .hero-float,
-  .hero-fade-up,
-  .hero-slide-in,
-  .hero-progress,
+  .hero-ring,
   .skeleton {
     animation: none;
   }

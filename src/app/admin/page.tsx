@@ -26,7 +26,6 @@ import {
   Menu,
   X,
   MessageSquare,
-  ShieldCheck,
   Lock,
   Mail,
   Store,
@@ -320,7 +319,7 @@ export default function AdminPage() {
     return (
       <div className="min-h-screen bg-[#f8f9fa] flex items-center justify-center text-slate-800">
         <div className="flex items-center gap-3 bg-white px-6 py-4 rounded-2xl shadow-sm border border-slate-200">
-          <RefreshCw className="w-5 h-5 animate-spin text-emerald-600" />
+          <RefreshCw className="w-5 h-5 animate-spin text-brand-600" />
           <span className="text-sm font-semibold">Loading Admin Dashboard...</span>
         </div>
       </div>
@@ -333,9 +332,7 @@ export default function AdminPage() {
       <div className="min-h-screen bg-[#f8f9fa] text-slate-900 flex items-center justify-center p-4">
         <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-8 shadow-xl space-y-6">
           <div className="text-center space-y-2">
-            <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-2 shadow-sm">
-              <ShieldCheck className="w-8 h-8" />
-            </div>
+            <Image src="/brand/mark.svg" alt="" width={64} height={64} className="mx-auto mb-2 h-16 w-16" />
             <h1 className="text-2xl font-black tracking-tight text-slate-950">G Naath Admin Portal</h1>
             <p className="text-xs text-slate-500">Sign in to manage inventory, Cloudinary uploads &amp; orders</p>
           </div>
@@ -352,7 +349,7 @@ export default function AdminPage() {
                   autoComplete="username"
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-emerald-600 transition-colors"
+                  className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-brand-600 transition-colors"
                 />
               </div>
             </div>
@@ -368,7 +365,7 @@ export default function AdminPage() {
                   placeholder="••••••••"
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-emerald-600 transition-colors"
+                  className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-brand-600 transition-colors"
                 />
               </div>
             </div>
@@ -383,7 +380,7 @@ export default function AdminPage() {
             <button
               type="submit"
               disabled={isLoggingIn}
-              className="w-full py-3.5 rounded-xl font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-md flex items-center justify-center gap-2 text-sm"
+              className="w-full py-3.5 rounded-xl font-extrabold bg-brand-600 hover:bg-brand-500 text-white transition-all shadow-md flex items-center justify-center gap-2 text-sm"
             >
               {isLoggingIn ? (
                 <>
@@ -428,10 +425,10 @@ export default function AdminPage() {
       >
         <div className={`flex items-center justify-between px-5 pb-4 pt-5 ${isSidebarCollapsed ? 'lg:justify-center lg:px-3' : ''}`}>
           <Link href="/admin" className="flex items-center gap-3" onClick={() => setActiveTab('overview')}>
-            <Image src="/gnaathlogo-transparent-dark.png" alt="G Naath" width={58} height={40} className="h-10 w-auto" />
+            <Image src="/brand/mark-on-dark.svg" alt="G Naath" width={40} height={40} className="h-10 w-10" />
             <span className={hideWhenCollapsed}>
               <span className="block text-sm font-extrabold tracking-tight text-white">G Naath Global</span>
-              <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-brand-green">Admin</span>
+              <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-brand-sky">Admin</span>
             </span>
           </Link>
           <button
@@ -478,7 +475,7 @@ export default function AdminPage() {
                     >
                       <span
                         className={`flex h-7 w-7 items-center justify-center rounded-lg transition ${
-                          isActive ? 'bg-emerald-500 text-ink-950' : 'bg-white/5 text-slate-400 group-hover:text-white'
+                          isActive ? 'bg-brand-500 text-ink-950' : 'bg-white/5 text-slate-400 group-hover:text-white'
                         }`}
                       >
                         <Icon className="h-4 w-4" />
@@ -530,12 +527,12 @@ export default function AdminPage() {
             }`}
           >
             <span className="flex items-center gap-2">
-              <Store className="h-4 w-4 text-brand-green" /> <span className={hideWhenCollapsed}>View store</span>
+              <Store className="h-4 w-4 text-brand-sky" /> <span className={hideWhenCollapsed}>View store</span>
             </span>
             <ArrowUpRight className={`h-3.5 w-3.5 ${hideWhenCollapsed}`} />
           </Link>
           <div className={`flex items-center gap-3 px-1 ${isSidebarCollapsed ? 'lg:flex-col lg:gap-2' : ''}`}>
-            <span title={adminEmail || 'Administrator'} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-cyan-400 to-emerald-500 text-xs font-black text-ink-950">
+            <span title={adminEmail || 'Administrator'} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-brand-400 to-brand-500 text-xs font-black text-ink-950">
               {(adminEmail || 'A').charAt(0).toUpperCase()}
             </span>
             <span className={`min-w-0 flex-1 ${hideWhenCollapsed}`}>
@@ -583,7 +580,7 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={openNewProduct}
-                className="hidden h-9 items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-500 sm:inline-flex"
+                className="hidden h-9 items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-brand-500 sm:inline-flex"
               >
                 <Plus className="h-4 w-4" /> New product
               </button>
@@ -593,7 +590,7 @@ export default function AdminPage() {
               target="_blank"
               className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
             >
-              <Store className="h-4 w-4 text-emerald-600" />
+              <Store className="h-4 w-4 text-brand-600" />
               <span className="hidden md:inline">View store</span>
             </Link>
           </div>
@@ -648,7 +645,7 @@ export default function AdminPage() {
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-3xl border border-slate-200 shadow-xs">
                 <h3 className="text-sm font-extrabold text-slate-950 flex items-center gap-2">
-                  <Users className="w-4.5 h-4.5 text-emerald-600" />
+                  <Users className="w-4.5 h-4.5 text-brand-600" />
                   <span>Customer Contact Database ({customers.length})</span>
                 </h3>
 
@@ -685,7 +682,7 @@ export default function AdminPage() {
                             <td className="p-4 font-mono text-slate-800">{c.phone}</td>
                             <td className="p-4 font-medium text-slate-600">{c.city}</td>
                             <td className="p-4 font-bold text-slate-900">{c.totalOrders} orders</td>
-                            <td className="p-4 font-black text-emerald-700 text-sm">
+                            <td className="p-4 font-black text-brand-700 text-sm">
                               {storeConfig.currencySymbol}
                               {c.totalSpent.toLocaleString()}
                             </td>
@@ -695,7 +692,7 @@ export default function AdminPage() {
                                   href={`https://wa.me/${c.phone.replace(/[^0-9]/g, '')}`}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition-colors shadow-xs"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-[11px] transition-colors shadow-xs"
                                 >
                                   <MessageSquare className="w-3.5 h-3.5" />
                                   <span>WhatsApp</span>
@@ -724,7 +721,7 @@ export default function AdminPage() {
               {/* Repairs */}
               <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs space-y-4">
                 <h3 className="text-sm font-extrabold text-slate-950 flex items-center gap-2 border-b border-slate-100 pb-3">
-                  <Wrench className="w-4.5 h-4.5 text-emerald-600" />
+                  <Wrench className="w-4.5 h-4.5 text-brand-600" />
                   <span>Phone &amp; Gadget Repair Bookings</span>
                 </h3>
 
@@ -734,7 +731,7 @@ export default function AdminPage() {
                       <div key={r.id} className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
                         <div className="flex items-center justify-between">
                           <span className="font-extrabold text-slate-950 text-sm">{r.deviceName}</span>
-                          <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">{r.issueType}</span>
+                          <span className="px-2.5 py-1 rounded-full bg-brand-100 text-brand-800 font-bold text-[10px]">{r.issueType}</span>
                         </div>
                         <p className="text-slate-600 font-medium">Customer: {r.customerName} ({r.customerPhone})</p>
                         {r.additionalNotes && <p className="text-slate-500 italic">&quot;{r.additionalNotes}&quot;</p>}
@@ -817,7 +814,7 @@ export default function AdminPage() {
       {isUploadSuccessOpen && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-md">
           <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-md p-7 shadow-2xl text-center space-y-5">
-            <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+            <div className="w-14 h-14 mx-auto rounded-full bg-brand-100 text-brand-600 flex items-center justify-center">
               <CheckCircle className="w-8 h-8" />
             </div>
             <div>
@@ -828,14 +825,14 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={() => { setIsUploadSuccessOpen(false); openNewProduct(); }}
-                className="w-full py-3 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-700 font-extrabold text-sm"
+                className="w-full py-3 rounded-xl border border-brand-200 bg-brand-50 text-brand-700 font-extrabold text-sm"
               >
                 Upload New Product
               </button>
               <button
                 type="button"
                 onClick={() => { setIsUploadSuccessOpen(false); setActiveTab('products'); }}
-                className="w-full py-3 rounded-xl bg-emerald-600 text-white font-extrabold text-sm"
+                className="w-full py-3 rounded-xl bg-brand-600 text-white font-extrabold text-sm"
               >
                 Go to Products
               </button>

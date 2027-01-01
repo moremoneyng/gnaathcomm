@@ -84,7 +84,7 @@ export function ProductGrid({ limit }: ProductGridProps) {
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
             aria-label="Sort products"
-            className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 shadow-sm focus:border-emerald-500 focus:outline-none"
+            className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-800 shadow-sm focus:border-brand-500 focus:outline-none"
           >
             <option value="featured">Featured</option>
             <option value="newest">Newest</option>
@@ -112,7 +112,7 @@ export function ProductGrid({ limit }: ProductGridProps) {
             <div className="flex justify-center pt-2">
               <Link
                 href={shopHref}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-ink-900 shadow-sm transition hover:border-emerald-500 hover:text-emerald-700"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-ink-900 shadow-sm transition hover:border-brand-500 hover:text-brand-700"
               >
                 See {hiddenCount} more {activeCategory ? `in ${activeCategory.name}` : 'products'}
                 <ArrowRight className="h-4 w-4" />
@@ -123,7 +123,7 @@ export function ProductGrid({ limit }: ProductGridProps) {
       ) : (
         <div className="mx-auto my-6 max-w-md rounded-3xl border border-slate-200 bg-canvas px-6 py-14 text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-slate-200">
-            <SearchX className="h-7 w-7 text-emerald-600" />
+            <SearchX className="h-7 w-7 text-brand-600" />
           </div>
           <h4 className="text-lg font-bold text-ink-900">
             {products.length === 0 ? 'New stock is on the way' : 'No matching products'}
@@ -142,7 +142,7 @@ export function ProductGrid({ limit }: ProductGridProps) {
                 setSearchQuery('');
                 setSelectedCategory('all');
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-ink-900 px-5 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-emerald-600"
+              className="inline-flex items-center gap-2 rounded-full bg-ink-900 px-5 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-brand-600"
             >
               <Sparkles className="h-4 w-4" />
               Show all products

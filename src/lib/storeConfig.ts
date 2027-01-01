@@ -8,7 +8,7 @@ import type { StoreConfig } from '@/types/ecommerce';
  */
 export const ADMIN_MANAGED_SINCE = new Date('2026-10-01T00:00:00Z');
 
-const LEGACY_LOGO_URLS = new Set(['/gnaathcommlogo.png']);
+const LEGACY_LOGO_URLS = new Set(['/gnaathcommlogo.png', '/gnaathlogo-header.png']);
 
 const TEXT_LIMITS: Partial<Record<keyof StoreConfig, number>> = {
   storeName: 120,

@@ -13,7 +13,7 @@ import { CartDrawer } from '@/components/CartDrawer';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-slate-900 selection:bg-emerald-500 selection:text-white">
+    <div className="flex min-h-screen flex-col bg-white text-slate-900 selection:bg-brand-500 selection:text-white">
       <main className="grow">
         <HeroSection />
 

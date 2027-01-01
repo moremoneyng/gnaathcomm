@@ -62,40 +62,40 @@ export function CheckoutForm() {
   return (
     <main className="min-h-screen bg-[#f7f6f1] px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        <Link href="/shop" className="mb-7 inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-emerald-700">
+        <Link href="/shop" className="mb-7 inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-brand-700">
           <ArrowLeft className="h-4 w-4" /> Continue shopping
         </Link>
         <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]">
           <form onSubmit={submit} className="min-w-0 rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
             <div className="mb-7">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-700">Secure checkout</p>
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-brand-700">Secure checkout</p>
               <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Delivery details</h1>
               <p className="mt-2 text-sm text-slate-600">Enter the contact and delivery information for this order.</p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="text-sm font-bold text-slate-700">Full name
-                <input required name="name" value={customerDetails.name} onChange={update} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none focus:border-emerald-600" />
+                <input required name="name" value={customerDetails.name} onChange={update} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none focus:border-brand-600" />
               </label>
               <label className="text-sm font-bold text-slate-700">Email address
-                <input required type="email" name="email" value={customerDetails.email || ''} onChange={update} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none focus:border-emerald-600" />
+                <input required type="email" name="email" value={customerDetails.email || ''} onChange={update} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none focus:border-brand-600" />
               </label>
               <label className="text-sm font-bold text-slate-700">Phone number
-                <input required type="tel" name="phone" value={customerDetails.phone} onChange={update} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none focus:border-emerald-600" />
+                <input required type="tel" name="phone" value={customerDetails.phone} onChange={update} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none focus:border-brand-600" />
               </label>
               <label className="text-sm font-bold text-slate-700">City
-                <input required name="city" value={customerDetails.city} onChange={update} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none focus:border-emerald-600" />
+                <input required name="city" value={customerDetails.city} onChange={update} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none focus:border-brand-600" />
               </label>
               <label className="text-sm font-bold text-slate-700 sm:col-span-2">Delivery address
-                <input required name="address" value={customerDetails.address} onChange={update} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none focus:border-emerald-600" />
+                <input required name="address" value={customerDetails.address} onChange={update} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none focus:border-brand-600" />
               </label>
               <label className="text-sm font-bold text-slate-700 sm:col-span-2">Fulfilment branch
-                <select name="preferredBranch" value={customerDetails.preferredBranch} onChange={update} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-medium outline-none focus:border-emerald-600">
+                <select name="preferredBranch" value={customerDetails.preferredBranch} onChange={update} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 font-medium outline-none focus:border-brand-600">
                   <option value="lagos_head_office">Lagos Head Office</option>
                   <option value="abia_branch_office">ABSU Uturu Branch</option>
                 </select>
               </label>
               <label className="text-sm font-bold text-slate-700 sm:col-span-2">Delivery notes (optional)
-                <textarea name="deliveryNotes" rows={3} value={customerDetails.deliveryNotes || ''} onChange={update} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none focus:border-emerald-600" />
+                <textarea name="deliveryNotes" rows={3} value={customerDetails.deliveryNotes || ''} onChange={update} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none focus:border-brand-600" />
               </label>
             </div>
             {error && <p role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">{error}</p>}
@@ -110,7 +110,7 @@ export function CheckoutForm() {
                 Your cart includes pre-order items. You pay now and we ship them as soon as they arrive; we&apos;ll keep you updated.
               </p>
             )}
-            <button disabled={isSubmitting || unavailableItems.length > 0} className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-emerald-700 px-6 py-4 text-sm font-black text-white shadow-lg transition hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-60">
+            <button disabled={isSubmitting || unavailableItems.length > 0} className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-brand-700 px-6 py-4 text-sm font-black text-white shadow-lg transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-60">
               {isSubmitting ? <LoaderCircle className="h-5 w-5 animate-spin" /> : <LockKeyhole className="h-5 w-5" />}
               {isSubmitting ? 'Opening secure checkout…' : 'Pay securely with Flutterwave'}
             </button>
@@ -135,10 +135,10 @@ export function CheckoutForm() {
               ))}
             </div>
             <div className="mt-6 flex items-center justify-between text-lg font-black">
-              <span>Total</span><span className="text-emerald-300">{formatCurrency(cartSubtotal, storeConfig.currencySymbol)}</span>
+              <span>Total</span><span className="text-brand-300">{formatCurrency(cartSubtotal, storeConfig.currencySymbol)}</span>
             </div>
-            <div className="mt-6 flex items-start gap-3 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-4">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
+            <div className="mt-6 flex items-start gap-3 rounded-2xl border border-brand-400/20 bg-brand-400/10 p-4">
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-300" />
               <p className="text-xs leading-5 text-slate-300">Your total is rechecked against our live product database before payment.</p>
             </div>
           </aside>

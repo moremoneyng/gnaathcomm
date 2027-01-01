@@ -98,7 +98,7 @@ export default function UserDashboardPage() {
     switch (status.toUpperCase()) {
       case 'DELIVERED':
         return (
-          <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
+          <span className="bg-brand-500/10 text-brand-400 border border-brand-500/30 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
             <PackageCheck className="w-3.5 h-3.5" />
             Delivered
           </span>
@@ -106,7 +106,7 @@ export default function UserDashboardPage() {
       case 'SHIPPED':
       case 'PROCESSING':
         return (
-          <span className="bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
+          <span className="bg-brand-500/10 text-brand-400 border border-brand-500/30 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5">
             <RefreshCw className="w-3.5 h-3.5 animate-spin" />
             {status}
           </span>
@@ -124,7 +124,7 @@ export default function UserDashboardPage() {
   if (userLoading || (!user && loadingOrders)) {
     return (
       <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-        <div className="flex flex-col items-center gap-3 text-emerald-400">
+        <div className="flex flex-col items-center gap-3 text-brand-400">
           <RefreshCw className="w-8 h-8 animate-spin" />
           <p className="text-sm font-medium text-slate-400">Loading your dashboard...</p>
         </div>
@@ -136,18 +136,18 @@ export default function UserDashboardPage() {
     <div className="dashboard-light min-h-screen bg-white text-slate-900 py-5 sm:py-10 px-3 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto space-y-5 sm:space-y-8">
         {/* User Banner Header */}
-        <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-8 relative overflow-hidden shadow-2xl">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-brand-950/30 border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-8 relative overflow-hidden shadow-2xl">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5 sm:gap-6 relative z-10">
             <div className="flex items-start gap-3 sm:gap-5 min-w-0">
-              <div className="w-14 h-14 sm:w-20 sm:h-20 shrink-0 bg-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center font-black text-2xl border border-emerald-500/30 shadow-inner">
+              <div className="w-14 h-14 sm:w-20 sm:h-20 shrink-0 bg-brand-500/20 text-brand-400 rounded-2xl flex items-center justify-center font-black text-2xl border border-brand-500/30 shadow-inner">
                 {user?.name?.charAt(0).toUpperCase() || 'U'}
               </div>
               <div className="min-w-0 pt-0.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-xl sm:text-3xl font-black text-white break-words">{user?.name || 'Valued Customer'}</h1>
-                  <span className="bg-emerald-500/20 text-emerald-400 text-[9px] sm:text-[10px] font-extrabold uppercase px-2 py-1 rounded-full border border-emerald-500/30 inline-flex items-center gap-1">
+                  <span className="bg-brand-500/20 text-brand-400 text-[9px] sm:text-[10px] font-extrabold uppercase px-2 py-1 rounded-full border border-brand-500/30 inline-flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3" />
                     Verified Member
                   </span>
@@ -168,7 +168,7 @@ export default function UserDashboardPage() {
             <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
               <Link
                 href="/shop"
-                className="flex-1 sm:flex-initial bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 sm:px-5 py-3 rounded-xl sm:rounded-2xl text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20"
+                className="flex-1 sm:flex-initial bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold px-4 sm:px-5 py-3 rounded-xl sm:rounded-2xl text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-brand-500/20"
               >
                 <ShoppingBag className="w-4 h-4" />
                 Shop Now
@@ -190,37 +190,37 @@ export default function UserDashboardPage() {
           <button
             onClick={() => setActiveTab('orders')}
             className={`shrink-0 pb-3 sm:pb-4 px-2 sm:px-0 text-xs sm:text-sm font-bold transition-all relative flex items-center gap-1.5 sm:gap-2 ${
-              activeTab === 'orders' ? 'text-emerald-400' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'orders' ? 'text-brand-400' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             <Box className="w-4 h-4" />
             <span>My Orders</span><span className="text-[10px] bg-slate-800 px-1.5 py-0.5 rounded-full">{orders.length}</span>
             {activeTab === 'orders' && (
-              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-500 rounded-full" />
+              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-500 rounded-full" />
             )}
           </button>
           <button
             onClick={() => setActiveTab('profile')}
             className={`shrink-0 pb-3 sm:pb-4 px-2 sm:px-0 text-xs sm:text-sm font-bold transition-all relative flex items-center gap-1.5 sm:gap-2 ${
-              activeTab === 'profile' ? 'text-emerald-400' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'profile' ? 'text-brand-400' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             <User className="w-4 h-4" />
             <span>Profile</span><span className="hidden sm:inline">& Account Details</span>
             {activeTab === 'profile' && (
-              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-500 rounded-full" />
+              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-500 rounded-full" />
             )}
           </button>
           <button
             onClick={() => setActiveTab('support')}
             className={`shrink-0 pb-3 sm:pb-4 px-2 sm:px-0 text-xs sm:text-sm font-bold transition-all relative flex items-center gap-1.5 sm:gap-2 ${
-              activeTab === 'support' ? 'text-emerald-400' : 'text-slate-400 hover:text-slate-200'
+              activeTab === 'support' ? 'text-brand-400' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             <MessageSquare className="w-4 h-4" />
             <span>Support</span><span className="hidden sm:inline">& Branches</span>
             {activeTab === 'support' && (
-              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-500 rounded-full" />
+              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-500 rounded-full" />
             )}
           </button>
         </div>
@@ -237,14 +237,14 @@ export default function UserDashboardPage() {
                   placeholder="Search by order # or product..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl sm:rounded-2xl py-3 sm:py-2 pl-9 pr-4 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-900 border border-slate-800 rounded-xl sm:rounded-2xl py-3 sm:py-2 pl-9 pr-4 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500"
                 />
               </div>
             </div>
 
             {loadingOrders ? (
               <div className="bg-slate-900/50 border border-slate-800 rounded-3xl p-12 text-center text-slate-400">
-                <RefreshCw className="w-6 h-6 animate-spin mx-auto text-emerald-400 mb-2" />
+                <RefreshCw className="w-6 h-6 animate-spin mx-auto text-brand-400 mb-2" />
                 Fetching your orders...
               </div>
             ) : filteredOrders.length === 0 ? (
@@ -256,7 +256,7 @@ export default function UserDashboardPage() {
                 </p>
                 <Link
                   href="/shop"
-                  className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-3 rounded-2xl text-sm transition-all shadow-lg shadow-emerald-500/20"
+                  className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold px-6 py-3 rounded-2xl text-sm transition-all shadow-lg shadow-brand-500/20"
                 >
                   Explore Products
                   <ChevronRight className="w-4 h-4" />
@@ -283,7 +283,7 @@ export default function UserDashboardPage() {
 
                       <div className="text-right">
                         <span className="text-xs text-slate-400 block">Total Amount</span>
-                        <span className="text-lg font-black text-emerald-400">
+                        <span className="text-lg font-black text-brand-400">
                           ₦{order.totalAmount?.toLocaleString()}
                         </span>
                       </div>
@@ -297,7 +297,7 @@ export default function UserDashboardPage() {
                           className="flex items-center justify-between text-sm bg-slate-950/50 p-3 rounded-2xl border border-slate-800/60"
                         >
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 bg-slate-800 rounded-xl flex items-center justify-center text-xs font-bold text-emerald-400">
+                            <div className="w-8 h-8 bg-slate-800 rounded-xl flex items-center justify-center text-xs font-bold text-brand-400">
                               {item.quantity}x
                             </div>
                             <span className="font-semibold text-slate-200">{item.productName}</span>
@@ -312,7 +312,7 @@ export default function UserDashboardPage() {
                     {/* Footer Info & WhatsApp Track Button */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 text-xs text-slate-400">
                       <div className="flex items-center gap-2">
-                        <MapPin className="w-3.5 h-3.5 text-emerald-400" />
+                        <MapPin className="w-3.5 h-3.5 text-brand-400" />
                         <span>
                           Delivery: {order.customerAddress}, {order.customerCity} (
                           {order.preferredBranch === 'abia_branch_office' ? 'ABSU Branch' : 'Lagos Head Office'})
@@ -323,7 +323,7 @@ export default function UserDashboardPage() {
                         href={`https://wa.me/2347034791996?text=Hello%20G%20Naath,%20I%20want%20to%20track%20my%20Order%20%23${order.orderNumber}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-4 py-2 rounded-xl font-bold transition-all"
+                        className="inline-flex items-center gap-1.5 bg-brand-500/10 hover:bg-brand-500/20 text-brand-400 border border-brand-500/30 px-4 py-2 rounded-xl font-bold transition-all"
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
                         Track Order on WhatsApp
@@ -341,7 +341,7 @@ export default function UserDashboardPage() {
         {activeTab === 'profile' && (
           <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
             <h2 className="text-xl font-bold text-white flex items-center gap-2">
-              <User className="w-5 h-5 text-emerald-400" />
+              <User className="w-5 h-5 text-brand-400" />
               Account Information
             </h2>
 
@@ -371,7 +371,7 @@ export default function UserDashboardPage() {
               </div>
             </div>
 
-            <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl text-emerald-400 text-xs flex items-center gap-3">
+            <div className="p-4 bg-brand-500/10 border border-brand-500/20 rounded-2xl text-brand-400 text-xs flex items-center gap-3">
               <Sparkles className="w-5 h-5 shrink-0" />
               <span>
                 Your account is verified and fully linked with Resend email notification services for real-time order updates.
@@ -384,7 +384,7 @@ export default function UserDashboardPage() {
         {activeTab === 'support' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 space-y-4">
-              <div className="flex items-center gap-3 text-emerald-400">
+              <div className="flex items-center gap-3 text-brand-400">
                 <MapPin className="w-6 h-6" />
                 <h3 className="text-lg font-bold text-white">Lagos Head Office</h3>
               </div>
@@ -395,7 +395,7 @@ export default function UserDashboardPage() {
             </div>
 
             <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 space-y-4">
-              <div className="flex items-center gap-3 text-cyan-400">
+              <div className="flex items-center gap-3 text-brand-400">
                 <MapPin className="w-6 h-6" />
                 <h3 className="text-lg font-bold text-white">Abia State ABSU Branch</h3>
               </div>

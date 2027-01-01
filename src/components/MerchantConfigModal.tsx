@@ -33,7 +33,7 @@ export function MerchantConfigModal() {
         {/* Modal Header */}
         <div className="p-6 border-b border-slate-200 flex items-center justify-between bg-slate-50">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600">
+            <div className="p-2 rounded-xl bg-brand-50 border border-brand-100 text-brand-600">
               <Settings className="w-5 h-5" />
             </div>
             <div>
@@ -62,7 +62,7 @@ export function MerchantConfigModal() {
                 required
                 value={formData.storeName}
                 onChange={(e) => setFormData({ ...formData, storeName: e.target.value })}
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-emerald-500"
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-brand-500"
               />
             </div>
           </div>
@@ -85,7 +85,7 @@ export function MerchantConfigModal() {
                     whatsappDisplayNumber: e.target.value,
                   })
                 }
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-emerald-500 font-mono"
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-brand-500 font-mono"
               />
             </div>
             <p className="text-[10px] text-slate-500 mt-1">
@@ -104,7 +104,7 @@ export function MerchantConfigModal() {
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-emerald-500"
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-brand-500"
               />
             </div>
           </div>
@@ -114,12 +114,12 @@ export function MerchantConfigModal() {
               Lagos Head Office Address
             </label>
             <div className="relative">
-              <MapPin className="w-4 h-4 text-emerald-600 absolute left-3.5 top-3" />
+              <MapPin className="w-4 h-4 text-brand-600 absolute left-3.5 top-3" />
               <input
                 type="text"
                 value={formData.headOfficeAddress}
                 onChange={(e) => setFormData({ ...formData, headOfficeAddress: e.target.value })}
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-emerald-500"
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-brand-500"
               />
             </div>
           </div>
@@ -129,12 +129,12 @@ export function MerchantConfigModal() {
               Abia State Branch Office Address
             </label>
             <div className="relative">
-              <MapPin className="w-4 h-4 text-cyan-600 absolute left-3.5 top-3" />
+              <MapPin className="w-4 h-4 text-brand-600 absolute left-3.5 top-3" />
               <input
                 type="text"
                 value={formData.branchOfficeAddress}
                 onChange={(e) => setFormData({ ...formData, branchOfficeAddress: e.target.value })}
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-emerald-500"
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-brand-500"
               />
             </div>
           </div>
@@ -149,7 +149,7 @@ export function MerchantConfigModal() {
                 type="text"
                 value={formData.currencySymbol}
                 onChange={(e) => setFormData({ ...formData, currencySymbol: e.target.value })}
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-emerald-500"
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-xs focus:outline-none focus:border-brand-500"
               />
             </div>
           </div>

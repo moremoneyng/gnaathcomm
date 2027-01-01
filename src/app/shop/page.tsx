@@ -124,7 +124,7 @@ export default function ShopPage() {
         <select
           value={selectedBrand}
           onChange={(e) => setSelectedBrand(e.target.value)}
-          className="h-10 rounded-full border border-slate-200 bg-white px-4 text-xs font-bold text-slate-800 focus:border-emerald-500 focus:outline-none"
+          className="h-10 rounded-full border border-slate-200 bg-white px-4 text-xs font-bold text-slate-800 focus:border-brand-500 focus:outline-none"
         >
           <option value="all">All brands</option>
           {availableBrands.map(([brand, count]) => (
@@ -140,7 +140,7 @@ export default function ShopPage() {
         aria-pressed={inStockOnly}
         onClick={() => toggleFilter('inStockOnly')}
         className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-xs font-bold ring-1 transition ${
-          inStockOnly ? 'bg-emerald-600 text-white ring-emerald-600' : 'bg-white text-slate-700 ring-slate-200 hover:ring-slate-300'
+          inStockOnly ? 'bg-brand-600 text-white ring-brand-600' : 'bg-white text-slate-700 ring-slate-200 hover:ring-slate-300'
         }`}
       >
         <PackageCheck className="h-4 w-4" /> Available now
@@ -198,9 +198,9 @@ export default function ShopPage() {
       {/* Header */}
       <header className="relative overflow-hidden bg-ink-950 text-white">
         <div className="hero-grid absolute inset-0" />
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-cyan-500/20 blur-[100px]" />
+        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-500/20 blur-[100px]" />
         <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pb-10 sm:pt-12 lg:px-8">
-          <p className="text-[11px] font-black uppercase tracking-[0.18em] text-brand-green">Online store</p>
+          <p className="text-[11px] font-black uppercase tracking-[0.18em] text-brand-sky">Online store</p>
           <h1 className="mt-1 font-heading text-3xl font-black tracking-tight sm:text-5xl">
             {activeCategory ? activeCategory.name : 'Shop everything'}
           </h1>
@@ -209,7 +209,7 @@ export default function ShopPage() {
               'Original phones, electronics, appliances, solar systems, gadgets and more — with secure checkout and store dispatch.'}
           </p>
 
-          <div className="mt-6 flex max-w-3xl items-center rounded-full bg-white p-1.5 text-slate-900 shadow-xl focus-within:ring-4 focus-within:ring-emerald-400/30">
+          <div className="mt-6 flex max-w-3xl items-center rounded-full bg-white p-1.5 text-slate-900 shadow-xl focus-within:ring-4 focus-within:ring-brand-400/30">
             <Search className="ml-3 h-5 w-5 shrink-0 text-slate-400" />
             <input
               type="search"
@@ -259,7 +259,7 @@ export default function ShopPage() {
                     isActive ? 'bg-ink-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
-                  <CategoryIcon name={cat.iconName} className={`h-3.5 w-3.5 ${isActive ? 'text-brand-green' : 'text-emerald-600'}`} />
+                  <CategoryIcon name={cat.iconName} className={`h-3.5 w-3.5 ${isActive ? 'text-brand-sky' : 'text-brand-600'}`} />
                   {cat.name}
                   {isActive ? <Check className="h-3.5 w-3.5" /> : <span className="opacity-50">{cat.itemCount}</span>}
                 </button>
@@ -274,7 +274,7 @@ export default function ShopPage() {
           >
             <SlidersHorizontal className="h-4 w-4" /> Filters
             {activeFilterCount > 0 && (
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[10px] text-white">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-600 text-[10px] text-white">
                 {activeFilterCount}
               </span>
             )}
@@ -327,7 +327,7 @@ export default function ShopPage() {
             <button
               type="button"
               onClick={resetAllFilters}
-              className="inline-flex items-center gap-2 rounded-full bg-ink-900 px-6 py-3 text-xs font-bold text-white shadow-md transition hover:bg-emerald-600"
+              className="inline-flex items-center gap-2 rounded-full bg-ink-900 px-6 py-3 text-xs font-bold text-white shadow-md transition hover:bg-brand-600"
             >
               <RefreshCw className="h-4 w-4" /> Reset all filters
             </button>

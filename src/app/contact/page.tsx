@@ -48,18 +48,18 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-brand-500 selection:text-white">
       <main className="flex-grow bg-[#f8f9fa] py-10 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Header Banner */}
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black bg-emerald-500/10 text-emerald-800 border border-emerald-500/20 uppercase tracking-wider mb-4">
-              <Building2 className="w-3.5 h-3.5 text-emerald-600" />
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black bg-brand-500/10 text-brand-800 border border-brand-500/20 uppercase tracking-wider mb-4">
+              <Building2 className="w-3.5 h-3.5 text-brand-600" />
               Store Locations &amp; Support
             </span>
             <h1 className="font-heading text-3xl sm:text-5xl font-black text-slate-950 tracking-tight leading-tight">
-              Get in Touch with <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600">G Naath Global</span>
+              Get in Touch with <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-brand-600 to-brand-600">G Naath Global</span>
             </h1>
             <p className="mt-4 text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
               Visit our physical store locations in Lagos and Abia State, or reach out to us directly for original smartphones, accessories, expert repairs, and clean solar energy installations.
@@ -71,11 +71,11 @@ export default function ContactPage() {
             
             {/* Lagos Head Office */}
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl hover:shadow-2xl transition-all relative overflow-hidden flex flex-col justify-between">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-bl-full pointer-events-none" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-brand-500/5 rounded-bl-full pointer-events-none" />
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-200">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-brand-100 text-brand-900 border border-brand-200">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-brand-600" />
                     HEAD OFFICE
                   </span>
                   <span className="text-xs font-bold text-slate-500">Lagos State</span>
@@ -87,7 +87,7 @@ export default function ContactPage() {
 
                 <div className="space-y-3.5 text-xs sm:text-sm text-slate-700 mb-6">
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <MapPin className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold text-slate-900">Address:</p>
                       <p className="text-slate-600 font-medium leading-relaxed">{storeConfig.headOfficeAddress}</p>
@@ -95,17 +95,17 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Phone className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <Phone className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold text-slate-900">Phone / Order Line:</p>
-                      <a href={`tel:${storeConfig.whatsappNumber}`} className="text-emerald-700 font-bold hover:underline">
+                      <a href={`tel:${storeConfig.whatsappNumber}`} className="text-brand-700 font-bold hover:underline">
                         {storeConfig.whatsappDisplayNumber}
                       </a>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Clock className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <Clock className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold text-slate-900">Opening Hours:</p>
                       <p className="text-slate-600 font-medium">Mon - Sat: 8:00 AM - 7:00 PM</p>
@@ -119,7 +119,7 @@ export default function ContactPage() {
                   href={`https://wa.me/${cleanPhone}?text=Hello%20G%20Naath%20Global!%20I%20want%20to%20inquire%20about%20your%20Lagos%20Head%20Office.`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition-all shadow-md"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs sm:text-sm transition-all shadow-md"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Chat Lagos Store</span>
@@ -129,11 +129,11 @@ export default function ContactPage() {
 
             {/* Abia State Branch */}
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl hover:shadow-2xl transition-all relative overflow-hidden flex flex-col justify-between">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-bl-full pointer-events-none" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-brand-500/5 rounded-bl-full pointer-events-none" />
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-100 text-cyan-900 border border-cyan-200">
-                    <Navigation className="w-3.5 h-3.5 text-cyan-600" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-brand-100 text-brand-900 border border-brand-200">
+                    <Navigation className="w-3.5 h-3.5 text-brand-600" />
                     CAMPUS BRANCH
                   </span>
                   <span className="text-xs font-bold text-slate-500">Abia State</span>
@@ -145,7 +145,7 @@ export default function ContactPage() {
 
                 <div className="space-y-3.5 text-xs sm:text-sm text-slate-700 mb-6">
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-cyan-600 shrink-0 mt-0.5" />
+                    <MapPin className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold text-slate-900">Address:</p>
                       <p className="text-slate-600 font-medium leading-relaxed">{storeConfig.branchOfficeAddress}</p>
@@ -153,17 +153,17 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Phone className="w-5 h-5 text-cyan-600 shrink-0 mt-0.5" />
+                    <Phone className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold text-slate-900">Phone / Order Line:</p>
-                      <a href={`tel:${storeConfig.whatsappNumber}`} className="text-cyan-700 font-bold hover:underline">
+                      <a href={`tel:${storeConfig.whatsappNumber}`} className="text-brand-700 font-bold hover:underline">
                         {storeConfig.whatsappDisplayNumber}
                       </a>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <Clock className="w-5 h-5 text-cyan-600 shrink-0 mt-0.5" />
+                    <Clock className="w-5 h-5 text-brand-600 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold text-slate-900">Opening Hours:</p>
                       <p className="text-slate-600 font-medium">Mon - Sat: 8:00 AM - 6:30 PM</p>
@@ -179,7 +179,7 @@ export default function ContactPage() {
                   rel="noreferrer"
                   className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition-all shadow-md"
                 >
-                  <MessageSquare className="w-4 h-4 text-cyan-400" />
+                  <MessageSquare className="w-4 h-4 text-brand-400" />
                   <span>Chat ABSU Branch</span>
                 </a>
               </div>
@@ -200,14 +200,14 @@ export default function ContactPage() {
                     href={`https://wa.me/${cleanPhone}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200/80 hover:bg-emerald-100 transition-colors"
+                    className="flex items-center gap-4 p-4 rounded-2xl bg-brand-50 border border-brand-200/80 hover:bg-brand-100 transition-colors"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
                       <MessageSquare className="w-5 h-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-emerald-900">Instant WhatsApp Chat</p>
-                      <p className="text-xs font-semibold text-emerald-700">{storeConfig.whatsappDisplayNumber}</p>
+                      <p className="text-xs font-bold text-brand-900">Instant WhatsApp Chat</p>
+                      <p className="text-xs font-semibold text-brand-700">{storeConfig.whatsappDisplayNumber}</p>
                     </div>
                   </a>
 
@@ -226,20 +226,20 @@ export default function ContactPage() {
 
                   <a
                     href={`mailto:${storeConfig.email}`}
-                    className="flex items-center gap-4 p-4 rounded-2xl bg-cyan-50 border border-cyan-200/80 hover:bg-cyan-100 transition-colors"
+                    className="flex items-center gap-4 p-4 rounded-2xl bg-brand-50 border border-brand-200/80 hover:bg-brand-100 transition-colors"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-cyan-600 text-white flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
                       <Mail className="w-5 h-5" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-cyan-900">Email Support</p>
-                      <p className="text-xs font-semibold text-cyan-700 truncate">{storeConfig.email}</p>
+                      <p className="text-xs font-bold text-brand-900">Email Support</p>
+                      <p className="text-xs font-semibold text-brand-700 truncate">{storeConfig.email}</p>
                     </div>
                   </a>
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-slate-700">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                  <ShieldCheck className="w-4 h-4 text-brand-600" />
                   <span>RC: {storeConfig.rcNumber} • Official Guarantee</span>
                 </div>
               </div>
@@ -265,7 +265,7 @@ export default function ContactPage() {
                         placeholder="e.g. Blessed Onyeulo"
                         value={formState.name}
                         onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
                       />
                     </div>
                     <div>
@@ -276,7 +276,7 @@ export default function ContactPage() {
                         placeholder="e.g. 07034791996"
                         value={formState.phone}
                         onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
                       />
                     </div>
                   </div>
@@ -286,7 +286,7 @@ export default function ContactPage() {
                     <select
                       value={formState.service}
                       onChange={(e) => setFormState({ ...formState, service: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     >
                       <option value="Product Inquiry">Product Inquiry (Phones / Accessories)</option>
                       <option value="Phone Repairs">Phone Repairs (Screen / Battery)</option>
@@ -302,14 +302,14 @@ export default function ContactPage() {
                       placeholder="Tell us what product or service you are interested in..."
                       value={formState.message}
                       onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm transition-all shadow-lg hover:shadow-xl active:scale-95 flex items-center justify-center gap-2"
+                    className="w-full py-4 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-extrabold text-xs sm:text-sm transition-all shadow-lg hover:shadow-xl active:scale-95 flex items-center justify-center gap-2"
                   >
                     <Send className="w-4 h-4" />
                     <span>{isSubmitting ? 'Sending Message...' : 'Submit Message'}</span>

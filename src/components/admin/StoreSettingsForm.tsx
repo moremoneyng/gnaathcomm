@@ -6,7 +6,7 @@ import type { StoreConfig } from '@/types/ecommerce';
 import { Plus, RefreshCw, Settings, X } from 'lucide-react';
 
 const inputClass =
-  'w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none';
+  'w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none';
 
 type TextKey = Exclude<keyof StoreConfig, 'brands' | 'logoUrl' | 'currencySymbol' | 'currencyCode'>;
 
@@ -75,7 +75,7 @@ export function StoreSettingsForm({ config, onSave }: StoreSettingsFormProps) {
     <form onSubmit={handleSubmit} className="max-w-3xl space-y-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
       <div className="border-b border-slate-100 pb-4">
         <h3 className="flex items-center gap-2 text-base font-extrabold text-slate-950">
-          <Settings className="h-5 w-5 text-emerald-600" /> Store settings
+          <Settings className="h-5 w-5 text-brand-600" /> Store settings
         </h3>
         <p className="mt-1 text-xs text-slate-500">
           Saved to the database and shown to every customer on every device.
@@ -158,7 +158,7 @@ export function StoreSettingsForm({ config, onSave }: StoreSettingsFormProps) {
         <button
           type="submit"
           disabled={isSaving || !isDirty}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-xs font-extrabold text-white shadow-md transition hover:bg-emerald-500 disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-xs font-extrabold text-white shadow-md transition hover:bg-brand-500 disabled:opacity-50"
         >
           {isSaving && <RefreshCw className="h-4 w-4 animate-spin" />}
           {isDirty ? 'Save store settings' : 'All changes saved'}

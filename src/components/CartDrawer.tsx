@@ -28,7 +28,7 @@ export function CartDrawer() {
         <div className="flex w-screen max-w-md flex-col border-l border-slate-200 bg-white text-slate-900 shadow-2xl">
           <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 p-5">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-2 text-emerald-700"><ShoppingBag className="h-5 w-5" /></div>
+              <div className="rounded-xl border border-brand-100 bg-brand-50 p-2 text-brand-700"><ShoppingBag className="h-5 w-5" /></div>
               <div>
                 <h2 className="text-base font-extrabold">Your Shopping Cart</h2>
                 <p className="text-xs text-slate-500">Review products before secure payment</p>
@@ -58,7 +58,7 @@ export function CartDrawer() {
                         <h4 className="truncate text-xs font-bold">{item.product.name}</h4>
                         {options && <p className="mt-0.5 truncate text-[10px] text-slate-500">{options}</p>}
                         <div className="mt-1"><AvailabilityBadge product={item.product} /></div>
-                        <p className="mt-1 text-xs font-black text-emerald-700">{formatCurrency(item.product.price, storeConfig.currencySymbol)}</p>
+                        <p className="mt-1 text-xs font-black text-brand-700">{formatCurrency(item.product.price, storeConfig.currencySymbol)}</p>
                       </div>
                       <div className="flex items-center gap-1 rounded-lg border border-slate-300 bg-white p-1">
                         <button aria-label="Decrease quantity" onClick={() => updateQuantity(item.id, item.quantity - 1)} className="p-1 text-slate-500"><Minus className="h-3 w-3" /></button>
@@ -80,7 +80,7 @@ export function CartDrawer() {
           {cart.length > 0 && (
             <div className="space-y-4 border-t border-slate-200 bg-slate-50 p-5">
               <div className="flex items-center justify-between"><span className="text-sm font-medium text-slate-600">Order total</span><strong className="text-lg">{formatCurrency(cartSubtotal, storeConfig.currencySymbol)}</strong></div>
-              <Link href="/checkout" onClick={() => setIsCartOpen(false)} className="flex w-full items-center justify-center gap-2 rounded-full bg-emerald-700 px-5 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-emerald-600">
+              <Link href="/checkout" onClick={() => setIsCartOpen(false)} className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-700 px-5 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-brand-600">
                 <LockKeyhole className="h-5 w-5" /> Secure Flutterwave Checkout
               </Link>
               <p className="text-center text-[11px] text-slate-500">Pay with card, bank transfer or USSD.</p>

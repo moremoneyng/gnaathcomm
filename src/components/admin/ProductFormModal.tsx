@@ -18,7 +18,7 @@ const AVAILABILITY_OPTIONS: {
   icon: React.ElementType;
   active: string;
 }[] = [
-  { value: 'available', title: 'Available', text: 'In stock, ships right away', icon: CheckCircle2, active: 'bg-emerald-50 text-emerald-800 ring-2 ring-emerald-500' },
+  { value: 'available', title: 'Available', text: 'In stock, ships right away', icon: CheckCircle2, active: 'bg-brand-50 text-brand-800 ring-2 ring-brand-500' },
   { value: 'preorder', title: 'Pre-order', text: 'Customers pay now, you ship later', icon: Clock, active: 'bg-amber-50 text-amber-900 ring-2 ring-amber-400' },
   { value: 'out_of_stock', title: 'Out of stock', text: 'Visible, but can’t be ordered', icon: PackageX, active: 'bg-rose-50 text-rose-800 ring-2 ring-rose-400' },
 ];
@@ -40,7 +40,7 @@ interface ProductFormModalProps {
 }
 
 const inputClass =
-  'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/10';
+  'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-500/10';
 const labelClass = 'mb-1.5 block text-xs font-bold text-slate-700';
 
 export function ProductFormModal({
@@ -176,7 +176,7 @@ export function ProductFormModal({
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-4">
           <div className="min-w-0">
             <h3 id="product-form-title" className="flex items-center gap-2 text-base font-extrabold text-slate-950">
-              <ShoppingBag className="h-5 w-5 shrink-0 text-emerald-600" />
+              <ShoppingBag className="h-5 w-5 shrink-0 text-brand-600" />
               <span className="truncate">{isEditing ? `Edit: ${product!.name}` : 'Add a new product'}</span>
             </h3>
             {isEditing && product?.updatedAt && (
@@ -236,7 +236,7 @@ export function ProductFormModal({
               </select>
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                 {!categoryTouched && suggestedCategory && categoryValue === suggestedCategory && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-700">
                     <Sparkles className="h-3.5 w-3.5" /> Auto-selected from the title
                   </span>
                 )}
@@ -244,12 +244,12 @@ export function ProductFormModal({
                   <button
                     type="button"
                     onClick={() => set('category', suggestedCategory)}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-700 hover:underline"
                   >
                     <Sparkles className="h-3.5 w-3.5" /> Suggested: {suggestedName}
                   </button>
                 )}
-                <button type="button" onClick={onRequestNewCategory} className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-emerald-700">
+                <button type="button" onClick={onRequestNewCategory} className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 hover:text-brand-700">
                   <Plus className="h-3.5 w-3.5" /> New category
                 </button>
               </div>
@@ -327,7 +327,7 @@ export function ProductFormModal({
                   type="button"
                   onClick={() => set('badge', form.badge === preset ? '' : preset)}
                   className={`rounded-full px-2.5 py-1 text-[11px] font-bold ring-1 transition ${
-                    form.badge === preset ? 'bg-emerald-600 text-white ring-emerald-600' : 'bg-white text-slate-600 ring-slate-200 hover:ring-slate-300'
+                    form.badge === preset ? 'bg-brand-600 text-white ring-brand-600' : 'bg-white text-slate-600 ring-slate-200 hover:ring-slate-300'
                   }`}
                 >
                   {preset}
@@ -368,7 +368,7 @@ export function ProductFormModal({
                 <button
                   type="button"
                   onClick={() => set('options', [...form.options, { name: '', values: '' }])}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700"
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-700"
                 >
                   <Plus className="h-3.5 w-3.5" /> Add variant
                 </button>
@@ -479,7 +479,7 @@ export function ProductFormModal({
                     type="checkbox"
                     checked={form.trackStock}
                     onChange={(e) => set('trackStock', e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                    className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
                   />
                   Count units (optional)
                   <span className="font-medium text-slate-400">· goes out of stock automatically at 0</span>
@@ -532,7 +532,7 @@ export function ProductFormModal({
               type="checkbox"
               checked={form.isFeatured}
               onChange={(e) => set('isFeatured', e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
             />
             <span>
               <span className="block text-sm font-bold text-slate-900">Feature on homepage</span>
@@ -548,7 +548,7 @@ export function ProductFormModal({
           <button
             type="submit"
             disabled={isSaving || (isEditing && !isDirty)}
-            className="flex h-12 flex-2 items-center justify-center gap-2 rounded-xl bg-emerald-600 text-sm font-extrabold text-white shadow-md transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex h-12 flex-2 items-center justify-center gap-2 rounded-xl bg-brand-600 text-sm font-extrabold text-white shadow-md transition hover:bg-brand-500 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isSaving ? (
               <>

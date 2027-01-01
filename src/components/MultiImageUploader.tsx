@@ -135,7 +135,7 @@ export function MultiImageUploader({
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
         className={`rounded-2xl border-2 border-dashed p-3 transition sm:p-4 ${
-          isDragging ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 bg-slate-50'
+          isDragging ? 'border-brand-500 bg-brand-50' : 'border-slate-200 bg-slate-50'
         }`}
       >
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
@@ -199,13 +199,13 @@ export function MultiImageUploader({
           {canAddMore && (
             <label
               htmlFor={inputId}
-              className={`flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-slate-300 bg-white text-center text-slate-500 transition hover:border-emerald-500 hover:text-emerald-600 ${
+              className={`flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-slate-300 bg-white text-center text-slate-500 transition hover:border-brand-500 hover:text-brand-600 ${
                 isUploading ? 'pointer-events-none opacity-70' : ''
               }`}
             >
               {uploadProgress ? (
                 <>
-                  <Loader2 className="h-6 w-6 animate-spin text-emerald-500" />
+                  <Loader2 className="h-6 w-6 animate-spin text-brand-500" />
                   <span className="text-[10px] font-bold">
                     {uploadProgress.done}/{uploadProgress.total}
                   </span>
@@ -246,7 +246,7 @@ export function MultiImageUploader({
       {lastRemoved && (
         <div className="flex items-center justify-between gap-3 rounded-xl bg-ink-900 px-3.5 py-2.5 text-xs text-white">
           <span>Image removed.</span>
-          <button type="button" onClick={undoRemove} className="inline-flex items-center gap-1 font-bold text-brand-green hover:text-white">
+          <button type="button" onClick={undoRemove} className="inline-flex items-center gap-1 font-bold text-brand-sky hover:text-white">
             <Undo2 className="h-3.5 w-3.5" /> Undo
           </button>
         </div>

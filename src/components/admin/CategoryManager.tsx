@@ -16,7 +16,7 @@ import { Edit3, Layers, Plus, RefreshCw, Sparkles, Trash2, X } from 'lucide-reac
 type Notify = (message: string, type?: 'success' | 'error' | 'info') => void;
 
 const inputClass =
-  'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/10';
+  'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-500/10';
 
 interface CategoryEditorDialogProps {
   category: AdminCategory | null;
@@ -98,7 +98,7 @@ export function CategoryEditorDialog({ category, onClose, onSaved, notify }: Cat
                 <button
                   type="button"
                   onClick={() => setDescription(defaultCategoryDescription(name))}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700"
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-700"
                 >
                   <Sparkles className="h-3.5 w-3.5" /> Write one for me
                 </button>
@@ -124,7 +124,7 @@ export function CategoryEditorDialog({ category, onClose, onSaved, notify }: Cat
                 aria-pressed={!iconName}
                 title={`Auto (${autoIcon})`}
                 className={`flex aspect-square flex-col items-center justify-center gap-0.5 rounded-xl text-[9px] font-bold ring-1 transition ${
-                  !iconName ? 'bg-emerald-600 text-white ring-emerald-600' : 'bg-white text-slate-600 ring-slate-200 hover:ring-slate-300'
+                  !iconName ? 'bg-brand-600 text-white ring-brand-600' : 'bg-white text-slate-600 ring-slate-200 hover:ring-slate-300'
                 }`}
               >
                 <Sparkles className="h-4 w-4" />
@@ -142,7 +142,7 @@ export function CategoryEditorDialog({ category, onClose, onSaved, notify }: Cat
                     iconName === icon
                       ? 'bg-ink-900 text-white ring-ink-900'
                       : !iconName && autoIcon === icon
-                        ? 'bg-emerald-50 text-emerald-700 ring-emerald-300'
+                        ? 'bg-brand-50 text-brand-700 ring-brand-300'
                         : 'bg-white text-slate-600 ring-slate-200 hover:ring-slate-300'
                   }`}
                 >
@@ -151,7 +151,7 @@ export function CategoryEditorDialog({ category, onClose, onSaved, notify }: Cat
               ))}
             </div>
             <p className="mt-2 flex items-center gap-1.5 text-[11px] text-slate-500">
-              Showing as <CategoryIcon name={effectiveIcon} className="h-3.5 w-3.5 text-emerald-600" />
+              Showing as <CategoryIcon name={effectiveIcon} className="h-3.5 w-3.5 text-brand-600" />
               {!iconName && <span>(picked automatically from the name)</span>}
             </p>
           </fieldset>
@@ -173,7 +173,7 @@ export function CategoryEditorDialog({ category, onClose, onSaved, notify }: Cat
           <button type="button" onClick={onClose} className="h-12 flex-1 rounded-xl bg-slate-100 text-sm font-bold text-slate-700">
             Cancel
           </button>
-          <button type="submit" disabled={isSaving} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 text-sm font-extrabold text-white disabled:opacity-60">
+          <button type="submit" disabled={isSaving} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 text-sm font-extrabold text-white disabled:opacity-60">
             {isSaving && <RefreshCw className="h-4 w-4 animate-spin" />}
             {category ? 'Save category' : 'Create category'}
           </button>
@@ -229,7 +229,7 @@ export function CategoryManager({ categories, onChanged, notify }: CategoryManag
       <div className="flex flex-col gap-3 rounded-3xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h3 className="flex items-center gap-2 text-sm font-extrabold text-slate-950">
-            <Layers className="h-4 w-4 text-emerald-600" /> {categories.length} categories · {totalProducts} products
+            <Layers className="h-4 w-4 text-brand-600" /> {categories.length} categories · {totalProducts} products
           </h3>
           <p className="mt-1 text-xs text-slate-500">
             Empty categories are hidden from shoppers automatically. Busiest categories are shown first.
@@ -238,7 +238,7 @@ export function CategoryManager({ categories, onChanged, notify }: CategoryManag
         <button
           type="button"
           onClick={() => setEditing('new')}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-extrabold text-white shadow-md hover:bg-emerald-500"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-sm font-extrabold text-white shadow-md hover:bg-brand-500"
         >
           <Plus className="h-4 w-4" /> New category
         </button>

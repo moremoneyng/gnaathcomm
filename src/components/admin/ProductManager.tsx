@@ -197,7 +197,7 @@ export function ProductManager({ products, categories, currencySymbol, onCreate,
 
   const filters: { key: StockFilter; label: string; icon: React.ElementType; tone: string }[] = [
     { key: 'all', label: 'All', icon: Images, tone: 'text-slate-700' },
-    { key: 'in', label: 'Available', icon: PackageCheck, tone: 'text-emerald-700' },
+    { key: 'in', label: 'Available', icon: PackageCheck, tone: 'text-brand-700' },
     { key: 'preorder', label: 'Pre-order', icon: Clock, tone: 'text-amber-700' },
     { key: 'out', label: 'Out of stock', icon: PackageX, tone: 'text-rose-700' },
     { key: 'low', label: `Low stock (≤${LOW_STOCK_THRESHOLD})`, icon: TrendingDown, tone: 'text-orange-600' },
@@ -206,7 +206,7 @@ export function ProductManager({ products, categories, currencySymbol, onCreate,
   ];
 
   const STATUS_STYLES: Record<Availability, string> = {
-    available: 'bg-emerald-50 text-emerald-800 ring-emerald-200',
+    available: 'bg-brand-50 text-brand-800 ring-brand-200',
     preorder: 'bg-amber-50 text-amber-900 ring-amber-300',
     out_of_stock: 'bg-rose-50 text-rose-700 ring-rose-200',
   };
@@ -342,7 +342,7 @@ export function ProductManager({ products, categories, currencySymbol, onCreate,
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             aria-label="Search products"
-            className="h-11 w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-4 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+            className="h-11 w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-4 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
           />
         </div>
         <div className="grid grid-cols-2 gap-2 sm:flex">
@@ -374,7 +374,7 @@ export function ProductManager({ products, categories, currencySymbol, onCreate,
         <button
           type="button"
           onClick={onCreate}
-          className="flex h-11 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-extrabold text-white shadow-md transition hover:bg-emerald-500"
+          className="flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-sm font-extrabold text-white shadow-md transition hover:bg-brand-500"
         >
           <Plus className="h-4 w-4" /> New product
         </button>
@@ -427,7 +427,7 @@ export function ProductManager({ products, categories, currencySymbol, onCreate,
       {visible.length === 0 ? (
         <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
           No products match these filters.{' '}
-          <button type="button" onClick={onCreate} className="font-bold text-emerald-700">
+          <button type="button" onClick={onCreate} className="font-bold text-brand-700">
             Add a product
           </button>
         </div>
@@ -436,16 +436,16 @@ export function ProductManager({ products, categories, currencySymbol, onCreate,
           {/* Mobile cards */}
           <div className="space-y-3 lg:hidden">
             <button type="button" onClick={toggleSelectAll} className="inline-flex items-center gap-2 px-1 text-xs font-bold text-slate-600">
-              {allVisibleSelected ? <CheckSquare className="h-4 w-4 text-emerald-600" /> : <Square className="h-4 w-4" />}
+              {allVisibleSelected ? <CheckSquare className="h-4 w-4 text-brand-600" /> : <Square className="h-4 w-4" />}
               Select all {visible.length}
             </button>
             {visible.map((p) => {
               const reasons = attentionReasons(p);
               return (
-                <div key={p.id} className={`rounded-2xl border bg-white p-3.5 shadow-xs ${selected.has(p.id) ? 'border-emerald-400 ring-2 ring-emerald-100' : 'border-slate-200'}`}>
+                <div key={p.id} className={`rounded-2xl border bg-white p-3.5 shadow-xs ${selected.has(p.id) ? 'border-brand-400 ring-2 ring-brand-100' : 'border-slate-200'}`}>
                   <div className="flex items-start gap-3">
                     <button type="button" onClick={() => toggleSelect(p.id)} aria-label={`Select ${p.name}`} className="mt-1 text-slate-400">
-                      {selected.has(p.id) ? <CheckSquare className="h-5 w-5 text-emerald-600" /> : <Square className="h-5 w-5" />}
+                      {selected.has(p.id) ? <CheckSquare className="h-5 w-5 text-brand-600" /> : <Square className="h-5 w-5" />}
                     </button>
                     {renderThumb(p, "h-16 w-16")}
                     <div className="min-w-0 flex-1">
@@ -453,7 +453,7 @@ export function ProductManager({ products, categories, currencySymbol, onCreate,
                       <p className="truncate text-xs text-slate-500">
                         {p.brand || 'No brand'} · {categoryName(p.category)}
                       </p>
-                      <p className="mt-1 text-sm font-black text-emerald-700">
+                      <p className="mt-1 text-sm font-black text-brand-700">
                         {currencySymbol}
                         {p.price.toLocaleString()}
                       </p>
@@ -492,7 +492,7 @@ export function ProductManager({ products, categories, currencySymbol, onCreate,
                 <tr>
                   <th className="w-10 p-4">
                     <button type="button" onClick={toggleSelectAll} aria-label="Select all visible products">
-                      {allVisibleSelected ? <CheckSquare className="h-4 w-4 text-emerald-600" /> : <Square className="h-4 w-4" />}
+                      {allVisibleSelected ? <CheckSquare className="h-4 w-4 text-brand-600" /> : <Square className="h-4 w-4" />}
                     </button>
                   </th>
                   <th className="p-4">Product</th>
@@ -506,22 +506,22 @@ export function ProductManager({ products, categories, currencySymbol, onCreate,
                 {visible.map((p) => {
                   const reasons = attentionReasons(p);
                   return (
-                    <tr key={p.id} className={`transition-colors ${selected.has(p.id) ? 'bg-emerald-50/50' : 'hover:bg-slate-50/80'}`}>
+                    <tr key={p.id} className={`transition-colors ${selected.has(p.id) ? 'bg-brand-50/50' : 'hover:bg-slate-50/80'}`}>
                       <td className="p-4">
                         <button type="button" onClick={() => toggleSelect(p.id)} aria-label={`Select ${p.name}`} className="text-slate-400">
-                          {selected.has(p.id) ? <CheckSquare className="h-4 w-4 text-emerald-600" /> : <Square className="h-4 w-4" />}
+                          {selected.has(p.id) ? <CheckSquare className="h-4 w-4 text-brand-600" /> : <Square className="h-4 w-4" />}
                         </button>
                       </td>
                       <td className="p-4">
                         <div className="flex items-center gap-3">
                           {renderThumb(p, "h-12 w-12")}
                           <div className="min-w-0">
-                            <button type="button" onClick={() => onEdit(p)} className="block max-w-xs truncate text-left text-sm font-extrabold text-slate-950 hover:text-emerald-700">
+                            <button type="button" onClick={() => onEdit(p)} className="block max-w-xs truncate text-left text-sm font-extrabold text-slate-950 hover:text-brand-700">
                               {p.name}
                             </button>
                             <div className="text-[11px] text-slate-500">
                               {p.brand || 'No brand'}
-                              {p.badge && <span className="ml-1.5 rounded bg-emerald-50 px-1.5 py-0.5 font-bold text-emerald-700">{p.badge}</span>}
+                              {p.badge && <span className="ml-1.5 rounded bg-brand-50 px-1.5 py-0.5 font-bold text-brand-700">{p.badge}</span>}
                             </div>
                             {reasons.length > 0 && <div className="text-[10px] font-semibold text-orange-600">⚠ {reasons.join(' · ')}</div>}
                           </div>
@@ -531,7 +531,7 @@ export function ProductManager({ products, categories, currencySymbol, onCreate,
                         <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{categoryName(p.category)}</span>
                       </td>
                       <td className="p-4">
-                        <div className="text-sm font-black text-emerald-700">
+                        <div className="text-sm font-black text-brand-700">
                           {currencySymbol}
                           {p.price.toLocaleString()}
                         </div>

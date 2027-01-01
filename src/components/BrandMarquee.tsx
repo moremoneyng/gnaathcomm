@@ -12,7 +12,7 @@ export const BrandMarquee: React.FC = () => {
       <span className="whitespace-nowrap font-heading text-base font-semibold tracking-tight text-ink-900 sm:text-lg">
         {MISSION_STATEMENT}
       </span>
-      <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+      <span className="h-2 w-2 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
     </li>
   );
 

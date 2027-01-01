@@ -82,7 +82,7 @@ export function MediaCleanupCard({ notify }: { notify: (message: string, type?: 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h3 className="flex items-center gap-2 text-base font-extrabold text-slate-950">
-            <HardDrive className="h-5 w-5 text-emerald-600" /> Unused photos &amp; videos
+            <HardDrive className="h-5 w-5 text-brand-600" /> Unused photos &amp; videos
           </h3>
           <p className="mt-1 max-w-xl text-xs text-slate-500">
             Photos you remove from a product stay in Cloudinary so a mistake can always be undone. Scan to review files
@@ -94,7 +94,7 @@ export function MediaCleanupCard({ notify }: { notify: (message: string, type?: 
           type="button"
           onClick={runScan}
           disabled={isScanning}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-emerald-600 disabled:opacity-60"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-brand-600 disabled:opacity-60"
         >
           <RefreshCw className={`h-4 w-4 ${isScanning ? 'animate-spin' : ''}`} />
           {scan ? 'Scan again' : 'Scan for unused files'}
@@ -122,7 +122,7 @@ export function MediaCleanupCard({ notify }: { notify: (message: string, type?: 
                   onClick={() => setSelected(allSelected ? new Set() : new Set(scan.orphans.map((o) => o.publicId)))}
                   className="inline-flex items-center gap-2 text-xs font-bold text-slate-600"
                 >
-                  {allSelected ? <CheckSquare className="h-4 w-4 text-emerald-600" /> : <Square className="h-4 w-4" />}
+                  {allSelected ? <CheckSquare className="h-4 w-4 text-brand-600" /> : <Square className="h-4 w-4" />}
                   Select all
                 </button>
                 <button

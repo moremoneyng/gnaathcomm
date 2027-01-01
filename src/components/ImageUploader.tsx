@@ -73,19 +73,19 @@ export function ImageUploader({
           >
             {uploading ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-emerald-400" />
+                <Loader2 className="w-4 h-4 animate-spin text-brand-400" />
                 <span>Uploading to Cloudinary...</span>
               </>
             ) : (
               <>
-                <UploadCloud className="w-4 h-4 text-emerald-400" />
+                <UploadCloud className="w-4 h-4 text-brand-400" />
                 <span>Select & Upload Image</span>
               </>
             )}
           </label>
 
           {success && (
-            <p className="text-xs text-emerald-600 font-semibold flex items-center gap-1">
+            <p className="text-xs text-brand-600 font-semibold flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Image uploaded to Cloudinary!</span>
             </p>

@@ -32,7 +32,7 @@ export const MobileBottomNav: React.FC = () => {
       <Link
         href="/shop"
         className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-1 transition-all rounded-xl p-1 active:scale-95 ${
-          pathname === '/shop' ? 'text-emerald-600 font-extrabold' : 'text-slate-600 hover:text-slate-950'
+          pathname === '/shop' ? 'text-brand-600 font-extrabold' : 'text-slate-600 hover:text-slate-950'
         }`}
       >
         <Store className="w-5 h-5" />
@@ -42,7 +42,7 @@ export const MobileBottomNav: React.FC = () => {
       <Link
         href="/repairs"
         className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-1 transition-all rounded-xl p-1 active:scale-95 ${
-          pathname === '/repairs' ? 'text-emerald-600 font-extrabold' : 'text-slate-600 hover:text-emerald-600'
+          pathname === '/repairs' ? 'text-brand-600 font-extrabold' : 'text-slate-600 hover:text-brand-600'
         }`}
       >
         <Wrench className="w-5 h-5" />
@@ -62,7 +62,7 @@ export const MobileBottomNav: React.FC = () => {
       <Link
         href="/contact"
         className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-1 transition-all rounded-xl p-1 active:scale-95 ${
-          isContactPage ? 'text-emerald-600 font-extrabold' : 'text-slate-600 hover:text-emerald-600'
+          isContactPage ? 'text-brand-600 font-extrabold' : 'text-slate-600 hover:text-brand-600'
         }`}
       >
         <PhoneCall className="w-5 h-5" />
@@ -71,12 +71,12 @@ export const MobileBottomNav: React.FC = () => {
 
       <button
         onClick={() => setIsCartOpen(true)}
-        className="relative flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-1 text-slate-600 hover:text-emerald-600 transition-all rounded-xl p-1 active:scale-95"
+        className="relative flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-1 text-slate-600 hover:text-brand-600 transition-all rounded-xl p-1 active:scale-95"
       >
         <div className="relative">
-          <ShoppingBag className="w-5 h-5 text-emerald-600" />
+          <ShoppingBag className="w-5 h-5 text-brand-600" />
           {cartCount > 0 && (
-            <span className="absolute -top-1.5 -right-2 bg-emerald-600 text-white font-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
+            <span className="absolute -top-1.5 -right-2 bg-brand-600 text-white font-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
               {cartCount > 9 ? '9+' : cartCount}
             </span>
           )}

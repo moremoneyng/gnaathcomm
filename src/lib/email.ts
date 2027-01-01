@@ -60,7 +60,7 @@ export async function sendOtpEmail(email: string, code: string, type: 'REGISTER'
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8f9fa; color: #1e293b;">
       <div style="background-color: #0f172a; padding: 24px; text-align: center; border-radius: 16px 16px 0 0;">
-        <h1 style="color: #10b981; margin: 0; font-size: 24px; font-weight: 900; letter-spacing: 1px;">G NAATH GLOBAL</h1>
+        <h1 style="color: #1657d0; margin: 0; font-size: 24px; font-weight: 900; letter-spacing: 1px;">G NAATH GLOBAL</h1>
         <p style="color: #94a3b8; margin: 4px 0 0 0; font-size: 11px; font-weight: 700; text-transform: uppercase;">SERVICES LTD</p>
       </div>
 
@@ -68,7 +68,7 @@ export async function sendOtpEmail(email: string, code: string, type: 'REGISTER'
         <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 0;">${title}</h2>
         <p style="font-size: 14px; color: #475569; line-height: 1.6;">${subtitle}</p>
 
-        <div style="background-color: #f1f5f9; border: 2px dashed #10b981; border-radius: 16px; padding: 24px; text-align: center; margin: 28px 0;">
+        <div style="background-color: #f1f5f9; border: 2px dashed #1657d0; border-radius: 16px; padding: 24px; text-align: center; margin: 28px 0;">
           <span style="font-size: 36px; font-weight: 900; letter-spacing: 8px; color: #0f172a; font-family: monospace;">${code}</span>
           <p style="font-size: 12px; color: #64748b; margin: 8px 0 0 0; font-weight: 600;">This code expires in 15 minutes.</p>
         </div>
@@ -112,7 +112,7 @@ export async function sendOrderReceiptEmail(email: string, name: string, order: 
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 650px; margin: 0 auto; padding: 20px; background-color: #f8f9fa; color: #1e293b;">
       <div style="background-color: #0f172a; padding: 28px; text-align: center; border-radius: 16px 16px 0 0;">
-        <h1 style="color: #10b981; margin: 0; font-size: 24px; font-weight: 900;">G NAATH GLOBAL</h1>
+        <h1 style="color: #1657d0; margin: 0; font-size: 24px; font-weight: 900;">G NAATH GLOBAL</h1>
         <p style="color: #94a3b8; margin: 4px 0 0 0; font-size: 11px; font-weight: 700; text-transform: uppercase;">Order Receipt & Confirmation</p>
       </div>
 
@@ -123,7 +123,7 @@ export async function sendOrderReceiptEmail(email: string, name: string, order: 
             <p style="font-size: 12px; color: #64748b; margin: 4px 0 0 0;">Placed on ${new Date(order.createdAt || Date.now()).toLocaleDateString()}</p>
           </div>
           <div>
-            <span style="background-color: #dcfce7; color: #15803d; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 20px; text-transform: uppercase;">${order.orderStatus || 'PENDING'}</span>
+            <span style="background-color: #dae9fd; color: #1247ac; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 20px; text-transform: uppercase;">${order.orderStatus || 'PENDING'}</span>
           </div>
         </div>
 
@@ -145,7 +145,7 @@ export async function sendOrderReceiptEmail(email: string, name: string, order: 
         </table>
 
         <div style="margin-top: 20px; text-align: right; font-size: 18px; font-weight: 900; color: #0f172a;">
-          Total Amount: <span style="color: #10b981;">₦${(order.totalAmount || 0).toLocaleString()}</span>
+          Total Amount: <span style="color: #1657d0;">₦${(order.totalAmount || 0).toLocaleString()}</span>
         </div>
 
         <div style="background-color: #f8fafc; border-radius: 12px; padding: 16px; margin-top: 24px; font-size: 13px; color: #475569;">
@@ -156,7 +156,7 @@ export async function sendOrderReceiptEmail(email: string, name: string, order: 
         </div>
 
         <div style="margin-top: 28px; text-align: center;">
-          <a href="https://wa.me/2347034791996?text=Hello%20G%20Naath,%20I%20want%20to%20track%20Order%20%23${order.orderNumber}" style="background-color: #10b981; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 800; padding: 12px 24px; border-radius: 24px; display: inline-block;">Track Order on WhatsApp</a>
+          <a href="https://wa.me/2347034791996?text=Hello%20G%20Naath,%20I%20want%20to%20track%20Order%20%23${order.orderNumber}" style="background-color: #1657d0; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 800; padding: 12px 24px; border-radius: 24px; display: inline-block;">Track Order on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -175,7 +175,7 @@ export async function sendOrderReceiptEmail(email: string, name: string, order: 
 export async function sendAdminOrderNotification(order: any) {
   const html = `
     <div style="font-family: Arial, sans-serif; padding: 20px; color: #0f172a;">
-      <h2 style="color: #10b981;">⚡ New Customer Order Received!</h2>
+      <h2 style="color: #1657d0;">⚡ New Customer Order Received!</h2>
       <p><strong>Order #:</strong> ${order.orderNumber}</p>
       <p><strong>Customer Name:</strong> ${order.customerName}</p>
       <p><strong>Customer Email:</strong> ${order.customerEmail || 'N/A'}</p>

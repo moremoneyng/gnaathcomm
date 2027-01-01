@@ -88,14 +88,14 @@ export default function PhoneRepairsPage() {
     <div className="min-h-screen bg-[#fafafa] text-slate-800 pb-20">
       
       {/* Hero Header */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:16px_16px]" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-brand-950 text-white pt-12 pb-16 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#1657d0_1px,transparent_1px)] [background-size:16px_16px]" />
         
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="max-w-3xl space-y-4">
             
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold tracking-wider uppercase backdrop-blur-md">
-              <Wrench className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-300 text-xs font-extrabold tracking-wider uppercase backdrop-blur-md">
+              <Wrench className="w-3.5 h-3.5 text-brand-400" />
               <span>Certified Repair Lab &amp; Engineers</span>
             </div>
 
@@ -107,13 +107,13 @@ export default function PhoneRepairsPage() {
               Got a broken screen, failing battery, liquid damage, or charging issue? Our certified repair labs in Lagos (Ago Palace) and Abia State (ABSU Uturu) offer quick turn-around fixes using 100% genuine replacement parts.
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-bold text-emerald-300">
-              <span className="flex items-center gap-1.5 bg-emerald-900/50 border border-emerald-500/30 px-3 py-1.5 rounded-full">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-bold text-brand-300">
+              <span className="flex items-center gap-1.5 bg-brand-900/50 border border-brand-500/30 px-3 py-1.5 rounded-full">
+                <CheckCircle2 className="w-4 h-4 text-brand-400" />
                 Original OEM Replacement Parts
               </span>
-              <span className="flex items-center gap-1.5 bg-emerald-900/50 border border-emerald-500/30 px-3 py-1.5 rounded-full">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <span className="flex items-center gap-1.5 bg-brand-900/50 border border-brand-500/30 px-3 py-1.5 rounded-full">
+                <CheckCircle2 className="w-4 h-4 text-brand-400" />
                 Same-Day Repair Guarantee
               </span>
             </div>
@@ -143,15 +143,15 @@ export default function PhoneRepairsPage() {
                   return (
                     <div
                       key={idx}
-                      className="bg-white border border-slate-200 p-5 rounded-3xl hover:border-emerald-500/50 transition-all duration-300 shadow-xs hover:shadow-lg space-y-3 relative overflow-hidden group"
+                      className="bg-white border border-slate-200 p-5 rounded-3xl hover:border-brand-500/50 transition-all duration-300 shadow-xs hover:shadow-lg space-y-3 relative overflow-hidden group"
                     >
                       {service.popular && (
-                        <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                        <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[9px] font-bold bg-brand-100 text-brand-800 border border-brand-200">
                           POPULAR
                         </span>
                       )}
 
-                      <div className="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <div className="w-10 h-10 rounded-2xl bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center group-hover:scale-105 transition-transform">
                         <Icon className="w-5 h-5" />
                       </div>
 
@@ -160,7 +160,7 @@ export default function PhoneRepairsPage() {
                       
                       <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-semibold">
                         <span>Estimated Time:</span>
-                        <strong className="text-emerald-700 font-bold">{service.time}</strong>
+                        <strong className="text-brand-700 font-bold">{service.time}</strong>
                       </div>
                     </div>
                   );
@@ -192,7 +192,7 @@ export default function PhoneRepairsPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <div className="w-8 h-8 rounded-full bg-emerald-600 text-white font-black text-xs flex items-center justify-center">4</div>
+                  <div className="w-8 h-8 rounded-full bg-brand-600 text-white font-black text-xs flex items-center justify-center">4</div>
                   <h4 className="text-xs font-bold text-slate-900">Quality Tested</h4>
                   <p className="text-[11px] text-slate-500 font-medium">Engineer completes repair &amp; tests device with warranty sticker.</p>
                 </div>
@@ -202,7 +202,7 @@ export default function PhoneRepairsPage() {
             {/* Repair Locations */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="bg-white border border-slate-200 rounded-3xl p-5 space-y-2">
-                <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs">
+                <div className="flex items-center gap-2 text-brand-700 font-bold text-xs">
                   <MapPin className="w-4 h-4 shrink-0" />
                   <span>Lagos Head Office Repair Center</span>
                 </div>
@@ -211,7 +211,7 @@ export default function PhoneRepairsPage() {
               </div>
 
               <div className="bg-white border border-slate-200 rounded-3xl p-5 space-y-2">
-                <div className="flex items-center gap-2 text-cyan-700 font-bold text-xs">
+                <div className="flex items-center gap-2 text-brand-700 font-bold text-xs">
                   <MapPin className="w-4 h-4 shrink-0" />
                   <span>Abia State Repair Center</span>
                 </div>
@@ -227,8 +227,8 @@ export default function PhoneRepairsPage() {
             <div className="sticky top-24 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
               
               <div className="border-b border-slate-100 pb-4">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase mb-2">
-                  <Sparkles className="w-3 h-3 text-emerald-600" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-[10px] font-bold uppercase mb-2">
+                  <Sparkles className="w-3 h-3 text-brand-600" />
                   <span>Instant Online Inquiry</span>
                 </div>
                 <h3 className="text-xl font-black text-slate-900">Book Phone Repair Quote</h3>
@@ -248,7 +248,7 @@ export default function PhoneRepairsPage() {
                     placeholder="e.g. iPhone 15 Pro, Samsung S23 Ultra, Tecno Camon 20"
                     value={booking.deviceName}
                     onChange={(e) => setBooking({ ...booking, deviceName: e.target.value })}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-slate-900 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 font-medium"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-slate-900 text-sm focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 font-medium"
                   />
                 </div>
 
@@ -259,7 +259,7 @@ export default function PhoneRepairsPage() {
                   <select
                     value={booking.issueType}
                     onChange={(e) => setBooking({ ...booking, issueType: e.target.value })}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-slate-900 text-sm focus:outline-none focus:border-emerald-500 font-bold cursor-pointer"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-slate-900 text-sm focus:outline-none focus:border-brand-500 font-bold cursor-pointer"
                   >
                     <option value="Screen & Glass Replacement">Screen &amp; Touch Glass Replacement</option>
                     <option value="Battery Health & Charging Drop">Battery Replacement / Fast Drain</option>
@@ -283,7 +283,7 @@ export default function PhoneRepairsPage() {
                         preferredBranch: e.target.value as 'lagos_head_office' | 'abia_branch_office',
                       })
                     }
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-slate-900 text-sm focus:outline-none focus:border-emerald-500 font-bold cursor-pointer"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-slate-900 text-sm focus:outline-none focus:border-brand-500 font-bold cursor-pointer"
                   >
                     <option value="lagos_head_office">Lagos Head Office (Isolo / Ago Palace)</option>
                     <option value="abia_branch_office">Abia State Branch (ABSU Uturu)</option>
@@ -299,14 +299,14 @@ export default function PhoneRepairsPage() {
                     placeholder="e.g. Touch stopped working after dropping in water..."
                     value={booking.additionalNotes}
                     onChange={(e) => setBooking({ ...booking, additionalNotes: e.target.value })}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-slate-900 text-sm focus:outline-none focus:border-emerald-500 font-medium"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-slate-900 text-sm focus:outline-none focus:border-brand-500 font-medium"
                   />
                 </div>
 
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full py-4 rounded-full font-black text-xs bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95"
+                    className="w-full py-4 rounded-full font-black text-xs bg-brand-600 hover:bg-brand-500 text-white transition-all shadow-lg flex items-center justify-center gap-2 active:scale-95"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>Send Inquiry to Repair Engineer</span>
@@ -314,8 +314,8 @@ export default function PhoneRepairsPage() {
                 </div>
               </form>
 
-              <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
+              <div className="p-4 rounded-2xl bg-brand-50 border border-brand-200 text-brand-900 text-xs font-semibold flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-brand-600 shrink-0" />
                 <span>All repair jobs include official service warranty &amp; quality test check.</span>
               </div>
 

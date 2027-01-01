@@ -11,8 +11,8 @@ export const HomeServicesSpotlight: React.FC = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-200 uppercase tracking-wider">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-brand-100 text-brand-800 border border-brand-200 uppercase tracking-wider">
+            <ShieldCheck className="w-3.5 h-3.5 text-brand-600" />
             <span>Authorized Services</span>
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
@@ -29,12 +29,12 @@ export const HomeServicesSpotlight: React.FC = () => {
           {/* 1. Phone Repairs Card */}
           <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-6 relative overflow-hidden group">
             <div className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center">
                 <Wrench className="w-6 h-6" />
               </div>
 
               <div className="space-y-1">
-                <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider">Certified Technicians</span>
+                <span className="text-[10px] font-bold text-brand-700 uppercase tracking-wider">Certified Technicians</span>
                 <h3 className="text-2xl font-black text-slate-900">Mobile Phone Repair Center</h3>
               </div>
 
@@ -44,15 +44,15 @@ export const HomeServicesSpotlight: React.FC = () => {
 
               <div className="space-y-2 pt-2 text-xs font-semibold text-slate-700">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-brand-600 shrink-0" />
                   <span>Screen &amp; Touch Glass Replacement</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-brand-600 shrink-0" />
                   <span>Battery Health &amp; Charging Port Repair</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-brand-600 shrink-0" />
                   <span>Liquid Chemical Cleaning &amp; Motherboard Fix</span>
                 </div>
               </div>
@@ -61,7 +61,7 @@ export const HomeServicesSpotlight: React.FC = () => {
             <div className="pt-4 border-t border-slate-100">
               <Link
                 href="/repairs"
-                className="w-full py-3.5 px-6 rounded-full bg-slate-950 hover:bg-emerald-600 text-white font-extrabold text-xs transition-colors flex items-center justify-center gap-2 shadow-sm"
+                className="w-full py-3.5 px-6 rounded-full bg-slate-950 hover:bg-brand-600 text-white font-extrabold text-xs transition-colors flex items-center justify-center gap-2 shadow-sm"
               >
                 <span>View Full Repair Services &amp; Book Quote</span>
                 <ArrowRight className="w-4 h-4" />

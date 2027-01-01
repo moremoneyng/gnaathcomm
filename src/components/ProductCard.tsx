@@ -52,7 +52,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, eager = false
           type="button"
           onClick={() => openProductModal(product)}
           aria-label={`View details for ${product.name}`}
-          className="absolute inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500"
+          className="absolute inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500"
         >
           <Image
             src={product.image}
@@ -93,7 +93,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, eager = false
             </span>
           )}
           {product.badge && (
-            <span className="truncate rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-emerald-700 shadow-sm ring-1 ring-emerald-100 sm:text-[10px]">
+            <span className="truncate rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-brand-700 shadow-sm ring-1 ring-brand-100 sm:text-[10px]">
               {product.badge}
             </span>
           )}
@@ -126,7 +126,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, eager = false
           {product.brand || 'G Naath Original'}
         </p>
         <h3 className="mt-1 min-h-10 text-[13px] font-bold leading-5 text-slate-900 sm:text-sm">
-          <button type="button" onClick={() => openProductModal(product)} title={product.name} className="line-clamp-2 text-left hover:text-emerald-700">
+          <button type="button" onClick={() => openProductModal(product)} title={product.name} className="line-clamp-2 text-left hover:text-brand-700">
             {product.name}
           </button>
         </h3>
@@ -150,7 +150,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, eager = false
           )}
         </div>
         {hasDiscount && (
-          <p className="text-[10px] font-bold text-emerald-700 sm:text-[11px]">
+          <p className="text-[10px] font-bold text-brand-700 sm:text-[11px]">
             You save {formatCurrency(product.originalPrice! - product.price, storeConfig.currencySymbol)}
           </p>
         )}
@@ -172,7 +172,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, eager = false
                 onClick={handleAddToCart}
                 aria-label={hasOptions ? `Choose options for ${product.name}` : `Add ${product.name} to cart`}
                 title={hasOptions ? 'Choose options' : 'Add to cart'}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 text-ink-900 ring-1 ring-slate-200 transition hover:bg-emerald-50 hover:text-emerald-700 hover:ring-emerald-200 active:scale-95"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 text-ink-900 ring-1 ring-slate-200 transition hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-200 active:scale-95"
               >
                 <ShoppingBag className="h-4 w-4" />
               </button>
@@ -180,9 +180,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, eager = false
                 type="button"
                 onClick={handleOrderNow}
                 title="Order now with secure Flutterwave checkout"
-                className="flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-ink-900 px-2.5 text-xs font-extrabold sm:px-3 text-white transition hover:bg-emerald-600 active:scale-[0.98]"
+                className="flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-ink-900 px-2.5 text-xs font-extrabold sm:px-3 text-white transition hover:bg-brand-600 active:scale-[0.98]"
               >
-                <Zap className={`h-3.5 w-3.5 shrink-0 text-brand-green group-hover:text-white ${isPreorder ? 'hidden sm:block' : 'hidden min-[400px]:block'}`} />
+                <Zap className={`h-3.5 w-3.5 shrink-0 text-brand-sky group-hover:text-white ${isPreorder ? 'hidden sm:block' : 'hidden min-[400px]:block'}`} />
                 <span className="truncate">{hasOptions ? 'Choose' : isPreorder ? 'Pre-order' : 'Buy now'}</span>
               </button>
             </>

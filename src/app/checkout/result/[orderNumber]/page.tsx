@@ -24,7 +24,7 @@ export default async function CheckoutResultPage({
   const cancelled = query.state === 'cancelled';
   const title = paid ? 'Payment confirmed' : cancelled ? 'Payment not completed' : 'Payment pending';
   const Icon = paid ? CheckCircle2 : cancelled ? XCircle : Clock3;
-  const color = paid ? 'text-emerald-600' : cancelled ? 'text-rose-600' : 'text-amber-600';
+  const color = paid ? 'text-brand-600' : cancelled ? 'text-rose-600' : 'text-amber-600';
 
   return (
     <main className="min-h-[75vh] bg-[#f7f6f1] px-4 py-20">
@@ -47,7 +47,7 @@ export default async function CheckoutResultPage({
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           {!paid && <Link href="/checkout" className="rounded-full bg-slate-950 px-6 py-3 text-sm font-bold text-white">Try payment again</Link>}
           <Link href="/shop" className="rounded-full border border-slate-300 px-6 py-3 text-sm font-bold text-slate-800">Continue shopping</Link>
-          <a href={`https://wa.me/2347034791996?text=${encodeURIComponent(`Hello G Naath, I need help with order ${order.orderNumber}.`)}`} className="inline-flex items-center justify-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-6 py-3 text-sm font-bold text-emerald-800">
+          <a href={`https://wa.me/2347034791996?text=${encodeURIComponent(`Hello G Naath, I need help with order ${order.orderNumber}.`)}`} className="inline-flex items-center justify-center gap-2 rounded-full border border-brand-300 bg-brand-50 px-6 py-3 text-sm font-bold text-brand-800">
             <MessageCircle className="h-4 w-4" /> WhatsApp support
           </a>
         </div>

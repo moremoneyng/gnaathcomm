@@ -38,23 +38,11 @@ export const metadata: Metadata = {
     'Solar Materials Sales',
   ],
   authors: [{ name: 'G Naath Global Services Ltd' }],
-  icons: {
-    icon: '/gnaathlogo-header.png',
-    apple: '/gnaathlogo-header.png',
-  },
   openGraph: {
     title: 'G Naath Global Services Ltd',
     description: 'Everything modern in one trusted place: technology, appliances, solar energy, mobility, accessories and expert services.',
     url: 'https://gnaathcommunications.com',
     siteName: 'G Naath Global Services Ltd',
-    images: [
-      {
-        url: '/gnaathlogo-header.png',
-        width: 1200,
-        height: 630,
-        alt: 'G Naath Global Services Ltd Logo',
-      },
-    ],
     locale: 'en_NG',
     type: 'website',
   },
@@ -73,7 +61,7 @@ export default function RootLayout({
     >
       <body
         suppressHydrationWarning
-        className="bg-white text-slate-900 antialiased font-sans min-h-screen selection:bg-emerald-500 selection:text-white"
+        className="bg-white text-slate-900 antialiased font-sans min-h-screen selection:bg-brand-500 selection:text-white"
       >
         <StoreProvider>
           <Navbar />

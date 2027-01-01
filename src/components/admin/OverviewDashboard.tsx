@@ -107,7 +107,7 @@ function Panel({ title, subtitle, action, children, className = '' }: {
 
 function LinkButton({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" onClick={onClick} className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-800">
+    <button type="button" onClick={onClick} className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-brand-700 hover:text-brand-800">
       {children} <ArrowRight className="h-3.5 w-3.5" />
     </button>
   );
@@ -156,8 +156,8 @@ function RevenueChart({ data, symbol }: { data: SalesReport['dailyRevenue']; sym
               >
                 <span
                   className={`block w-full max-w-6 rounded-t transition-colors ${
-                    d.revenue > 0 ? (active === i ? 'bg-emerald-700' : 'bg-emerald-600') : 'bg-slate-100'
-                  } group-focus-visible:ring-2 group-focus-visible:ring-emerald-300`}
+                    d.revenue > 0 ? (active === i ? 'bg-brand-700' : 'bg-brand-600') : 'bg-slate-100'
+                  } group-focus-visible:ring-2 group-focus-visible:ring-brand-300`}
                   style={{ height: d.revenue > 0 ? `${Math.max(3, (d.revenue / niceMax) * 100)}%` : '2px' }}
                 />
               </button>
@@ -234,7 +234,7 @@ function BarRow({ label, value, max, icon: Icon, iconTone, suffix }: {
         </span>
       </div>
       <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
-        <div className="h-full rounded-full bg-emerald-600" style={{ width: max > 0 ? `${(value / max) * 100}%` : '0%' }} />
+        <div className="h-full rounded-full bg-brand-600" style={{ width: max > 0 ? `${(value / max) * 100}%` : '0%' }} />
       </div>
     </div>
   );
@@ -262,7 +262,7 @@ export function OverviewDashboard({ metrics, isLoading, currencySymbol: symbol, 
         {!isLoading && (
           <p className="text-center text-sm text-slate-500">
             Reports couldn&apos;t load.{' '}
-            <button type="button" onClick={onRefresh} className="font-bold text-emerald-700">
+            <button type="button" onClick={onRefresh} className="font-bold text-brand-700">
               Try again
             </button>
           </p>
@@ -310,7 +310,7 @@ export function OverviewDashboard({ metrics, isLoading, currencySymbol: symbol, 
           <button
             type="button"
             onClick={onAddProduct}
-            className="inline-flex h-10 items-center gap-2 rounded-xl bg-ink-900 px-4 text-xs font-extrabold text-white shadow-sm hover:bg-emerald-600"
+            className="inline-flex h-10 items-center gap-2 rounded-xl bg-ink-900 px-4 text-xs font-extrabold text-white shadow-sm hover:bg-brand-600"
           >
             <Plus className="h-4 w-4" /> Add product
           </button>
@@ -320,16 +320,16 @@ export function OverviewDashboard({ metrics, isLoading, currencySymbol: symbol, 
       {/* KPI tiles */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="relative overflow-hidden rounded-3xl bg-ink-900 p-5 text-white shadow-lg sm:p-6">
-          <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-emerald-500/25 blur-2xl" aria-hidden="true" />
+          <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-brand-500/25 blur-2xl" aria-hidden="true" />
           <p className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-            <CreditCard className="h-4 w-4 text-brand-green" /> Revenue received
+            <CreditCard className="h-4 w-4 text-brand-sky" /> Revenue received
           </p>
           <p className="mt-3 font-heading text-3xl font-extrabold tracking-tight sm:text-[2rem]" title={money(sales.paidRevenue, symbol)}>
             {compactMoney(sales.paidRevenue, symbol)}
           </p>
           <p className="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-slate-300">
             {change !== null ? (
-              <span className={`inline-flex items-center gap-0.5 font-bold ${change >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+              <span className={`inline-flex items-center gap-0.5 font-bold ${change >= 0 ? 'text-brand-300' : 'text-rose-300'}`}>
                 {change >= 0 ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowDownRight className="h-3.5 w-3.5" />}
                 {Math.abs(change).toFixed(0)}%
               </span>
@@ -370,10 +370,10 @@ export function OverviewDashboard({ metrics, isLoading, currencySymbol: symbol, 
         <button
           type="button"
           onClick={() => onNavigate('products')}
-          className="rounded-3xl border border-slate-200/80 bg-white p-5 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:border-emerald-300 sm:p-6"
+          className="rounded-3xl border border-slate-200/80 bg-white p-5 text-left shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:border-brand-300 sm:p-6"
         >
           <p className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-            <ShoppingBag className="h-4 w-4 text-emerald-600" /> Products
+            <ShoppingBag className="h-4 w-4 text-brand-600" /> Products
           </p>
           <p className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-ink-900 sm:text-[2rem]">{inventory.total}</p>
           <p className="mt-2 text-xs text-slate-500">
@@ -531,7 +531,7 @@ export function OverviewDashboard({ metrics, isLoading, currencySymbol: symbol, 
                 <div key={name} className="rounded-2xl border border-slate-100 bg-slate-50/60 p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-emerald-600 ring-1 ring-slate-200">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-brand-600 ring-1 ring-slate-200">
                         <Building2 className="h-4 w-4" />
                       </span>
                       <span className="min-w-0">
@@ -548,7 +548,7 @@ export function OverviewDashboard({ metrics, isLoading, currencySymbol: symbol, 
                   </div>
                   <div className="mt-3 flex items-center gap-2">
                     <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200/70">
-                      <div className="h-full rounded-full bg-emerald-600" style={{ width: `${share}%` }} />
+                      <div className="h-full rounded-full bg-brand-600" style={{ width: `${share}%` }} />
                     </div>
                     <span className="w-9 text-right text-[11px] font-bold tabular-nums text-slate-600">{share.toFixed(0)}%</span>
                   </div>

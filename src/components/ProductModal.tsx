@@ -144,7 +144,7 @@ function ProductModalDialog({ product, onClose }: ProductModalDialogProps) {
                       aria-label={`Show photo ${idx + 1}`}
                       aria-current={activeImage === idx}
                       className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white ring-2 transition ${
-                        activeImage === idx ? 'ring-emerald-500' : 'ring-transparent hover:ring-slate-300'
+                        activeImage === idx ? 'ring-brand-500' : 'ring-transparent hover:ring-slate-300'
                       }`}
                     >
                       <Image src={img} alt="" fill sizes="64px" className="object-contain p-1.5" />
@@ -161,13 +161,13 @@ function ProductModalDialog({ product, onClose }: ProductModalDialogProps) {
                   {product.brand || 'G Naath Original'}
                 </span>
                 {product.badge && (
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-100">
+                  <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-700 ring-1 ring-brand-100">
                     {product.badge}
                   </span>
                 )}
                 <span
                   className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${
-                    isPreorder ? 'bg-amber-400 text-ink-900' : product.inStock ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white'
+                    isPreorder ? 'bg-amber-400 text-ink-900' : product.inStock ? 'bg-brand-600 text-white' : 'bg-slate-900 text-white'
                   }`}
                 >
                   {isPreorder ? (
@@ -231,7 +231,7 @@ function ProductModalDialog({ product, onClose }: ProductModalDialogProps) {
                 <ul className="mt-4 space-y-2">
                   {product.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2 text-sm text-slate-700">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
                       {feature}
                     </li>
                   ))}
@@ -278,11 +278,11 @@ function ProductModalDialog({ product, onClose }: ProductModalDialogProps) {
 
               <div className="mt-5 grid grid-cols-3 gap-2 text-center text-[10px] font-semibold text-slate-600">
                 <div className="flex flex-col items-center gap-1 rounded-xl bg-canvas p-2.5">
-                  <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                  <ShieldCheck className="h-4 w-4 text-brand-600" />
                   Original warranty
                 </div>
                 <div className="flex flex-col items-center gap-1 rounded-xl bg-canvas p-2.5">
-                  <Truck className="h-4 w-4 text-cyan-600" />
+                  <Truck className="h-4 w-4 text-brand-600" />
                   Store dispatch
                 </div>
                 <div className="flex flex-col items-center gap-1 rounded-xl bg-canvas p-2.5">
@@ -324,15 +324,15 @@ function ProductModalDialog({ product, onClose }: ProductModalDialogProps) {
                 type="button"
                 onClick={handleAddToCart}
                 aria-label="Add to cart"
-                className="flex h-11 items-center justify-center gap-2 rounded-full bg-slate-100 px-4 text-sm font-bold text-ink-900 ring-1 ring-slate-200 transition hover:bg-emerald-50 sm:flex-1"
+                className="flex h-11 items-center justify-center gap-2 rounded-full bg-slate-100 px-4 text-sm font-bold text-ink-900 ring-1 ring-slate-200 transition hover:bg-brand-50 sm:flex-1"
               >
-                <ShoppingBag className="h-4 w-4 text-emerald-600" />
+                <ShoppingBag className="h-4 w-4 text-brand-600" />
                 <span className="hidden sm:inline">Add to cart</span>
               </button>
               <button
                 type="button"
                 onClick={handleOrderNow}
-                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-ink-900 px-4 text-sm font-extrabold text-white shadow-md transition hover:bg-emerald-600"
+                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-ink-900 px-4 text-sm font-extrabold text-white shadow-md transition hover:bg-brand-600"
               >
                 <LockKeyhole className="h-4 w-4" />
                 {isPreorder ? 'Pre-order now' : 'Order now'}
@@ -343,7 +343,7 @@ function ProductModalDialog({ product, onClose }: ProductModalDialogProps) {
               href={enquiryUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-emerald-600 text-sm font-extrabold text-white transition hover:bg-emerald-500"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-brand-600 text-sm font-extrabold text-white transition hover:bg-brand-500"
             >
               <MessageCircle className="h-4 w-4" />
               Ask when it&apos;s back in stock

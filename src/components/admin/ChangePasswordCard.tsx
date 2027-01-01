@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { KeyRound, RefreshCw } from 'lucide-react';
 
 const inputClass =
-  'w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none';
+  'w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none';
 
 export function ChangePasswordCard({ notify }: { notify: (message: string, type?: 'success' | 'error' | 'info') => void }) {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -41,7 +41,7 @@ export function ChangePasswordCard({ notify }: { notify: (message: string, type?
     <form onSubmit={handleSubmit} className="max-w-3xl space-y-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
       <div>
         <h3 className="flex items-center gap-2 text-base font-extrabold text-slate-950">
-          <KeyRound className="h-5 w-5 text-emerald-600" /> Admin password
+          <KeyRound className="h-5 w-5 text-brand-600" /> Admin password
         </h3>
         <p className="mt-1 text-xs text-slate-500">
           Use at least 10 characters. Changing it signs out every other device using the old password.
@@ -75,7 +75,7 @@ export function ChangePasswordCard({ notify }: { notify: (message: string, type?
         <button
           type="submit"
           disabled={isSaving || mismatch || newPassword.length < 10}
-          className="inline-flex items-center gap-2 rounded-xl bg-ink-900 px-6 py-3 text-xs font-extrabold text-white shadow-md transition hover:bg-emerald-600 disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-xl bg-ink-900 px-6 py-3 text-xs font-extrabold text-white shadow-md transition hover:bg-brand-600 disabled:opacity-50"
         >
           {isSaving && <RefreshCw className="h-4 w-4 animate-spin" />}
           Update password

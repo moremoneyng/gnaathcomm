@@ -80,17 +80,23 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center justify-between h-16 sm:h-20 gap-4 sm:gap-6">
           
           {/* Logo */}
-          <Link href="/" className="flex items-center group shrink-0 py-1">
-            <div className="relative w-14 h-14 sm:w-16 sm:h-16">
-              <Image
-                src={storeConfig.logoUrl || '/gnaathlogo-header.png'}
-                alt={storeConfig.storeName}
-                width={64}
-                height={64}
-                className="object-contain w-full h-full transform group-hover:scale-105 transition-transform"
-                preload
-              />
-            </div>
+          <Link href="/" className="flex items-center gap-2.5 group shrink-0 py-1">
+            <Image
+              src={storeConfig.logoUrl || '/brand/mark.svg'}
+              alt={storeConfig.storeName}
+              width={48}
+              height={48}
+              className="h-10 w-10 sm:h-12 sm:w-12 object-contain transform group-hover:scale-105 transition-transform"
+              preload
+            />
+            <Image
+              src="/brand/wordmark.png"
+              alt=""
+              width={600}
+              height={86}
+              className="hidden min-[360px]:block h-3.5 sm:h-4 w-auto"
+              preload
+            />
           </Link>
 
           {/* Desktop Navigation Links */}
@@ -99,8 +105,8 @@ export const Navbar: React.FC = () => {
               href="/shop"
               className={`px-3 py-1.5 rounded-full font-bold transition-all ${
                 pathname === '/shop'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/80'
+                  ? 'bg-brand-600 text-white shadow-xs'
+                  : 'bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200/80'
               }`}
             >
               Shop All
@@ -108,8 +114,8 @@ export const Navbar: React.FC = () => {
 
             <Link
               href="/repairs"
-              className={`inline-flex items-center gap-1.5 hover:text-emerald-600 font-bold transition-colors py-1.5 ${
-                pathname === '/repairs' ? 'text-emerald-600 font-black' : ''
+              className={`inline-flex items-center gap-1.5 hover:text-brand-600 font-bold transition-colors py-1.5 ${
+                pathname === '/repairs' ? 'text-brand-600 font-black' : ''
               }`}
             >
               Phone Repairs
@@ -117,8 +123,8 @@ export const Navbar: React.FC = () => {
 
             <Link
               href="/solar"
-              className={`inline-flex items-center gap-1.5 hover:text-emerald-600 font-bold transition-colors py-1.5 ${
-                pathname === '/solar' ? 'text-emerald-600 font-black' : ''
+              className={`inline-flex items-center gap-1.5 hover:text-brand-600 font-bold transition-colors py-1.5 ${
+                pathname === '/solar' ? 'text-brand-600 font-black' : ''
               }`}
             >
               Solar Energy
@@ -126,8 +132,8 @@ export const Navbar: React.FC = () => {
 
             <Link
               href="/contact"
-              className={`hover:text-emerald-600 font-bold transition-colors py-1.5 ${
-                pathname === '/contact' ? 'text-emerald-600 font-black' : ''
+              className={`hover:text-brand-600 font-bold transition-colors py-1.5 ${
+                pathname === '/contact' ? 'text-brand-600 font-black' : ''
               }`}
             >
               Contact Us
@@ -199,12 +205,12 @@ export const Navbar: React.FC = () => {
             {/* Cart */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative p-2.5 rounded-full hover:bg-slate-100 text-slate-700 hover:text-emerald-600 transition-colors"
+              className="relative p-2.5 rounded-full hover:bg-slate-100 text-slate-700 hover:text-brand-600 transition-colors"
               title="Shopping Cart"
             >
               <ShoppingBag className="w-4.5 h-4.5 text-slate-800" />
               {cartCount > 0 && (
-                <span className="absolute top-1 right-1 bg-emerald-600 text-white font-extrabold text-[9px] w-4 h-4 rounded-full flex items-center justify-center">
+                <span className="absolute top-1 right-1 bg-brand-600 text-white font-extrabold text-[9px] w-4 h-4 rounded-full flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
@@ -218,7 +224,7 @@ export const Navbar: React.FC = () => {
                   className="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full pl-2 pr-3 py-1.5 text-xs font-bold transition-all group"
                   id="user-menu-button"
                 >
-                  <div className="w-7 h-7 rounded-full bg-emerald-600 text-white font-black text-sm flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 rounded-full bg-brand-600 text-white font-black text-sm flex items-center justify-center shrink-0">
                     {user.name?.charAt(0).toUpperCase() || 'U'}
                   </div>
                   <span className="max-w-[80px] truncate">{user.name?.split(' ')[0]}</span>
@@ -237,18 +243,18 @@ export const Navbar: React.FC = () => {
                     <Link
                       href="/dashboard"
                       onClick={() => setIsUserDropdownOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                      className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors"
                     >
-                      <LayoutDashboard className="w-4 h-4 text-emerald-600" />
+                      <LayoutDashboard className="w-4 h-4 text-brand-600" />
                       My Dashboard
                     </Link>
 
                     <Link
                       href="/dashboard"
                       onClick={() => setIsUserDropdownOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                      className="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition-colors"
                     >
-                      <PackageCheck className="w-4 h-4 text-emerald-600" />
+                      <PackageCheck className="w-4 h-4 text-brand-600" />
                       My Orders
                     </Link>
 
@@ -262,7 +268,7 @@ export const Navbar: React.FC = () => {
                       </button>
                     </div>
 
-                    <p className="hidden xl:block max-w-48 text-right text-[10px] font-black uppercase italic leading-tight tracking-[0.12em] text-emerald-700">
+                    <p className="hidden xl:block max-w-48 text-right text-[10px] font-black uppercase italic leading-tight tracking-[0.12em] text-brand-700">
                       Original, certified and topnotch products.
                     </p>
                   </div>
@@ -296,8 +302,8 @@ export const Navbar: React.FC = () => {
           
           {/* Mobile Auth Header */}
           {user ? (
-            <div className="flex items-center gap-3 bg-emerald-50 rounded-2xl p-3 border border-emerald-100">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white font-black text-lg flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-3 bg-brand-50 rounded-2xl p-3 border border-brand-100">
+              <div className="w-10 h-10 rounded-2xl bg-brand-600 text-white font-black text-lg flex items-center justify-center shrink-0">
                 {user.name?.charAt(0).toUpperCase() || 'U'}
               </div>
               <div className="flex-1 min-w-0">
@@ -307,7 +313,7 @@ export const Navbar: React.FC = () => {
               <Link
                 href="/dashboard"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl"
+                className="bg-brand-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl"
               >
                 Dashboard
               </Link>
@@ -324,7 +330,7 @@ export const Navbar: React.FC = () => {
               <Link
                 href="/register"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex-1 py-3 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-extrabold text-xs text-center transition-all"
+                className="flex-1 py-3 rounded-2xl bg-brand-50 text-brand-700 border border-brand-200 font-extrabold text-xs text-center transition-all"
               >
                 Register
               </Link>
@@ -336,7 +342,7 @@ export const Navbar: React.FC = () => {
               href="/shop"
               onClick={() => setIsMobileMenuOpen(false)}
               className={`p-3 rounded-2xl transition-all flex items-center justify-between ${
-                pathname === '/shop' ? 'bg-emerald-600 text-white font-extrabold shadow-sm' : 'bg-slate-50 hover:bg-slate-100'
+                pathname === '/shop' ? 'bg-brand-600 text-white font-extrabold shadow-sm' : 'bg-slate-50 hover:bg-slate-100'
               }`}
             >
               <span>Shop All Products</span>
@@ -358,7 +364,7 @@ export const Navbar: React.FC = () => {
               href="/repairs"
               onClick={() => setIsMobileMenuOpen(false)}
               className={`p-3 rounded-2xl transition-all flex items-center justify-between ${
-                pathname === '/repairs' ? 'bg-emerald-600 text-white font-extrabold shadow-sm' : 'bg-slate-50 hover:bg-slate-100'
+                pathname === '/repairs' ? 'bg-brand-600 text-white font-extrabold shadow-sm' : 'bg-slate-50 hover:bg-slate-100'
               }`}
             >
               <span>Phone Repair Services</span>
@@ -380,7 +386,7 @@ export const Navbar: React.FC = () => {
               href="/contact"
               onClick={() => setIsMobileMenuOpen(false)}
               className={`p-3 rounded-2xl transition-all flex items-center justify-between ${
-                pathname === '/contact' ? 'bg-emerald-600 text-white font-extrabold shadow-sm' : 'bg-slate-50 hover:bg-slate-100'
+                pathname === '/contact' ? 'bg-brand-600 text-white font-extrabold shadow-sm' : 'bg-slate-50 hover:bg-slate-100'
               }`}
             >
               <span>Contact &amp; Store Locations</span>
@@ -407,7 +413,7 @@ export const Navbar: React.FC = () => {
               href={`https://wa.me/${cleanPhone}`}
               target="_blank"
               rel="noreferrer"
-              className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition-all shadow-sm flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-extrabold text-xs transition-all shadow-sm flex items-center justify-center gap-2"
             >
               <PhoneCall className="w-4 h-4" />
               <span>Contact Store on WhatsApp ({storeConfig.whatsappDisplayNumber})</span>

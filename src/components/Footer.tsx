@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
           
           <div className="flex flex-col sm:flex-row items-center sm:items-start justify-center sm:justify-start text-center sm:text-left gap-2.5 sm:gap-3">
-            <div className="p-2.5 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 shrink-0">
+            <div className="p-2.5 rounded-2xl bg-brand-50 text-brand-600 border border-brand-100 shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -26,7 +26,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center sm:items-start justify-center sm:justify-start text-center sm:text-left gap-2.5 sm:gap-3">
-            <div className="p-2.5 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 shrink-0">
+            <div className="p-2.5 rounded-2xl bg-brand-50 text-brand-600 border border-brand-100 shrink-0">
               <Wrench className="w-5 h-5" />
             </div>
             <div>
@@ -46,7 +46,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center sm:items-start justify-center sm:justify-start text-center sm:text-left gap-2.5 sm:gap-3">
-            <div className="p-2.5 rounded-2xl bg-cyan-50 text-cyan-600 border border-cyan-100 shrink-0">
+            <div className="p-2.5 rounded-2xl bg-brand-50 text-brand-600 border border-brand-100 shrink-0">
               <Clock className="w-5 h-5" />
             </div>
             <div>
@@ -67,7 +67,7 @@ export const Footer: React.FC = () => {
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-xl bg-white border border-slate-200 p-1 shrink-0 shadow-xs">
                 <Image
-                  src={storeConfig.logoUrl || '/gnaathlogo-header.png'}
+                  src={storeConfig.logoUrl || '/brand/mark.svg'}
                   alt={storeConfig.storeName}
                   width={44}
                   height={44}
@@ -75,8 +75,8 @@ export const Footer: React.FC = () => {
                 />
               </div>
               <div>
-                <h3 className="font-heading text-sm font-black text-slate-950 tracking-wide">G NAATH GLOBAL</h3>
-                <p className="text-[10px] text-emerald-700 font-extrabold uppercase tracking-wider">SERVICES LTD</p>
+                <Image src="/brand/wordmark.png" alt="G Naath" width={600} height={86} className="mb-1 h-3.5 w-auto" />
+                <p className="text-[11px] font-semibold text-slate-600">Global Services Ltd</p>
                 <span className="text-[10px] text-slate-500 font-mono">
                   RC: {storeConfig.rcNumber.replace(/^RC:\s*/i, '')}
                 </span>
@@ -87,14 +87,14 @@ export const Footer: React.FC = () => {
               Shop smartphones, electronics, home and office appliances, solar systems, gadgets, cars, bikes and accessories, with expert repair and installation services.
             </p>
 
-            <div className="p-3 bg-white border border-slate-200/90 rounded-xl text-emerald-800 text-xs font-extrabold shadow-xs inline-block">
+            <div className="p-3 bg-white border border-slate-200/90 rounded-xl text-brand-800 text-xs font-extrabold shadow-xs inline-block">
               &quot;{storeConfig.motto}&quot;
             </div>
 
             <div className="pt-1">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 hover:text-brand-800 transition-colors"
               >
                 <span>View Full Contact &amp; Locations Page</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -108,13 +108,13 @@ export const Footer: React.FC = () => {
             
             <div className="space-y-2 text-xs text-slate-600 leading-relaxed">
               <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
                 <p className="font-medium">{storeConfig.headOfficeAddress}</p>
               </div>
               
               <div className="flex items-center gap-2 pt-1">
-                <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
-                <a href={`tel:${storeConfig.whatsappNumber}`} className="text-emerald-700 font-bold hover:underline">
+                <Phone className="w-4 h-4 text-brand-600 shrink-0" />
+                <a href={`tel:${storeConfig.whatsappNumber}`} className="text-brand-700 font-bold hover:underline">
                   {storeConfig.whatsappDisplayNumber}
                 </a>
               </div>
@@ -127,13 +127,13 @@ export const Footer: React.FC = () => {
             
             <div className="space-y-2 text-xs text-slate-600 leading-relaxed">
               <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-cyan-600 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
                 <p className="font-medium">{storeConfig.branchOfficeAddress}</p>
               </div>
               
               <div className="flex items-center gap-2 pt-1">
-                <Phone className="w-4 h-4 text-cyan-600 shrink-0" />
-                <a href={`tel:${storeConfig.whatsappNumber}`} className="text-cyan-700 font-bold hover:underline">
+                <Phone className="w-4 h-4 text-brand-600 shrink-0" />
+                <a href={`tel:${storeConfig.whatsappNumber}`} className="text-brand-700 font-bold hover:underline">
                   {storeConfig.whatsappDisplayNumber}
                 </a>
               </div>
@@ -149,7 +149,7 @@ export const Footer: React.FC = () => {
                 href={`mailto:${storeConfig.email}`}
                 className="flex items-center gap-2 hover:text-slate-950 transition-colors"
               >
-                <Mail className="w-4 h-4 text-emerald-600 shrink-0" />
+                <Mail className="w-4 h-4 text-brand-600 shrink-0" />
                 <span className="truncate font-medium">{storeConfig.email}</span>
               </a>
 
@@ -159,7 +159,7 @@ export const Footer: React.FC = () => {
                 rel="noreferrer"
                 className="flex items-center gap-2 hover:text-slate-950 transition-colors"
               >
-                <svg className="w-4 h-4 text-cyan-600 fill-current shrink-0" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-brand-600 fill-current shrink-0" viewBox="0 0 24 24">
                   <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                 </svg>
                 <span className="font-medium">Facebook Page</span>
@@ -173,7 +173,7 @@ export const Footer: React.FC = () => {
         <div className="mt-10 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 font-medium">
           <p className="text-center sm:text-left">© {new Date().getFullYear()} G Naath Global Services Ltd. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <Link href="/admin" className="hover:text-emerald-700 font-bold transition-colors">
+            <Link href="/admin" className="hover:text-brand-700 font-bold transition-colors">
               Admin Portal
             </Link>
             <div className="flex items-center gap-1">
