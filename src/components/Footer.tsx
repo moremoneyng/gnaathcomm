@@ -76,7 +76,7 @@ export const Footer: React.FC = () => {
               </div>
               <div>
                 <Image src="/brand/wordmark.png" alt="G Naath" width={600} height={86} className="mb-1 h-3.5 w-auto" />
-                <p className="text-[11px] font-semibold text-slate-600">Global Services Ltd</p>
+                <p className="text-[11px] font-semibold text-slate-600">Global Services Limited</p>
                 <span className="text-[10px] text-slate-500 font-mono">
                   RC: {storeConfig.rcNumber.replace(/^RC:\s*/i, '')}
                 </span>
@@ -171,7 +171,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Copyright Bar */}
         <div className="mt-10 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 font-medium">
-          <p className="text-center sm:text-left">© {new Date().getFullYear()} G Naath Global Services Ltd. All rights reserved.</p>
+          <p className="text-center sm:text-left">© {new Date().getFullYear()} G Naath Global Services Limited. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <Link href="/admin" className="hover:text-brand-700 font-bold transition-colors">
               Admin Portal

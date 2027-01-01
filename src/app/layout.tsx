@@ -22,7 +22,7 @@ const displayFont = Sora({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://gnaathcommunications.com'),
-  title: 'G Naath Global Services Ltd | Everything Modern and Original, All in One Place',
+  title: 'G Naath Global Services Limited | Everything Modern and Original, All in One Place',
   description:
     'Shop smartphones, electronics, home and office appliances, solar systems, gadgets, cars and bikes at G Naath, with expert repairs and installations in Lagos and Abia State.',
   keywords: [
@@ -37,12 +37,12 @@ export const metadata: Metadata = {
     'Solar Installation Lagos',
     'Solar Materials Sales',
   ],
-  authors: [{ name: 'G Naath Global Services Ltd' }],
+  authors: [{ name: 'G Naath Global Services Limited' }],
   openGraph: {
-    title: 'G Naath Global Services Ltd',
+    title: 'G Naath Global Services Limited',
     description: 'Everything modern in one trusted place: technology, appliances, solar energy, mobility, accessories and expert services.',
     url: 'https://gnaathcommunications.com',
-    siteName: 'G Naath Global Services Ltd',
+    siteName: 'G Naath Global Services Limited',
     locale: 'en_NG',
     type: 'website',
   },
